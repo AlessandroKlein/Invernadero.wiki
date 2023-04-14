@@ -9,19 +9,27 @@ A continuación se presenta una lista con las variables modificables y una breve
 
 ## Definición de los pines donde se conecten los sensores y los relés
 
-    #define humedad_pin 32    // Pin del sensor de humedad del suelo
+    #define humedad_pin 15     // Pin del sensor de humedad del suelo
 
-    #define Lm35pin 33        // Pin del sensor de temperatura LM35DZ
+    #define humedad_dos_pin 2  // Pin del sensor de humedad del suelo 2
 
-    #define dht_22 25         // Pin del sensor de temperatura y humedad DHT22
+    #define Lm35pin 0          // Pin del sensor de temperatura LM35DZ
 
-    #define sensorPin 36      // Define el pin analógico donde está conectado el sensor MQ-9
+    #define dht_22 4           // Pin del sensor de temperatura y humedad DHT22
 
-    #define bombapin 15       // Pin del relé 1 (Bomba de agua)
+    #define sensormq9 16       // Define el pin analógico donde está conectado el sensor MQ-9
 
-    #define luzpin 2          // Pin del relé 2 (Iluminación)
+    #define buttonPin 13       // Define el pin del boton para cambiar el menu de la pantalla
 
-    #define ventilacionpin 0  // Pin del relé 3 (Ventilación)
+// Rele pines
+
+    #define bombapin 36        // Pin del relé 1 (Bomba de agua)
+
+    #define bombadospin 39     // Pin del relé 2 (Bomba de agua 2)
+
+    #define luzpin 34          // Pin del relé 3 (Iluminación)
+
+    #define ventilacionpin 35  // Pin del relé 4 (Ventilación)
 
 ## Definición de los tiempo de actualización
 
@@ -34,6 +42,8 @@ A continuación se presenta una lista con las variables modificables y una breve
     #define acLuz 500             // Tiempo de actualización del modulo de comparación de la iluminación
 
     #define acLCD 1000            // Tiempo de actualización de los datos que se muestra en el LCD
+
+    #define button_unlag 100            // Para evitar errores de pulsados
 
     #define acThingSpeak 2000     // Tiempo de actualización de los datos de ThingSpeak
 
