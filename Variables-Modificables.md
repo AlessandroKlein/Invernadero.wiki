@@ -6,55 +6,58 @@ Los pines 21 y 22 no se utilizan en este proyecto ya que están reservados para 
 
 A continuación se presenta una lista con las variables modificables y una breve descripción de su función:
 
-#define humedad_pin 32    // Pin del sensor de humedad del suelo
 
-#define Lm35pin 33        // Pin del sensor de temperatura LM35DZ
 
-#define dht_22 25         // Pin del sensor de temperatura y humedad DHT22
+    #define humedad_pin 32    // Pin del sensor de humedad del suelo
 
-#define sensorPin 36      // Define el pin analógico donde está conectado el sensor MQ-9
+    #define Lm35pin 33        // Pin del sensor de temperatura LM35DZ
 
-#define bombapin 15       // Pin del relé 1 (Bomba de agua)
+    #define dht_22 25         // Pin del sensor de temperatura y humedad DHT22
 
-#define luzpin 2          // Pin del relé 2 (Iluminación)
+    #define sensorPin 36      // Define el pin analógico donde está conectado el sensor MQ-9
 
-#define ventilacionpin 0  // Pin del relé 3 (Ventilación)
+    #define bombapin 15       // Pin del relé 1 (Bomba de agua)
+
+    #define luzpin 2          // Pin del relé 2 (Iluminación)
+
+    #define ventilacionpin 0  // Pin del relé 3 (Ventilación)
 
 //________________________Definición de los tiempo de actualización__________________________
 
-#define sensoresactua 500     // Tiempo de actualización de los sensores
+    #define sensoresactua 500     // Tiempo de actualización de los sensores
 
-#define acHumedad 500         // Tiempo de actualización de la Humedad
+    #define acHumedad 500         // Tiempo de actualización de la Humedad
 
-#define acTemperatura 500     // Tiempo de actualización de la Temperatura interna
+    #define acTemperatura 500     // Tiempo de actualización de la Temperatura interna
 
-#define acLuz 500             // Tiempo de actualización de la Luz
+    #define acLuz 500             // Tiempo de actualización de la Luz
 
-#define acLCD 1000            // Tiempo de actualización del LCD
+    #define acLCD 1000            // Tiempo de actualización del LCD
 
-#define acThingSpeak 2000     // Tiempo de actualización de ThingSpeak
+    #define acThingSpeak 2000     // Tiempo de actualización de ThingSpeak
 
-#define horaamanecer 8        // Establece la hora del amanecer para la iluminación
+    #define horaamanecer 8        // Establece la hora del amanecer para la iluminación
 
-#define horaanochecer 18      // Establece la hora del anochecer para la iluminación
+    #define horaanochecer 18      // Establece la hora del anochecer para la iluminación
 
-#define actualizacion_h 2000  // Tiempo de actualización de la hora en el serial
+    #define actualizacion_h 2000  // Tiempo de actualización de la hora en el serial
 
-#define actualizacion_web_tiempo 5 // Tiempo que pasa para la actualización de la pagina web
-
-//___________________________________________________________________________________________
-const char* ssid = "ssid";                // SSID del router. Nombre de la conexión a internet.
-
-const char* password = "password";        // Contraseña del router. Contraseña del internte.
-
-const char* timeServer = "pool.ntp.org";  // Servidor NTP para el módulo de tiempo real.
-
-const long gmtOffset_sec = -10800;        // Zona horaria (en segundos). Esta zona horaria es de Argentina.
-
-const int daylightOffset_sec = 0;         // Desfase horario de horario de verano (en segundos).
+    #define actualizacion_web_tiempo 5 // Tiempo que pasa para la actualización de la pagina web
 
 //___________________________________________________________________________________________
 
-unsigned long channelID = 999999;         // ID del canal. Coloca el id del canal que creaste en ThingSpeak
+    const char* ssid = "ssid";                // SSID del router. Nombre de la conexión a internet.
 
-const char* writeAPIKey = "WriteAPIKey";  // Write API Key del canal. Coloca el API del escritura del canal que creaste en ThingSpeak
+    const char* password = "password";        // Contraseña del router. Contraseña del internte.
+
+    const char* timeServer = "pool.ntp.org";  // Servidor NTP para el módulo de tiempo real.
+
+    const long gmtOffset_sec = -10800;        // Zona horaria (en segundos). Esta zona horaria es de Argentina.
+
+    const int daylightOffset_sec = 0;         // Desfase horario de horario de verano (en segundos).
+
+//___________________________________________________________________________________________
+
+    unsigned long channelID = 999999;         // ID del canal. Coloca el id del canal que creaste en ThingSpeak
+
+    const char* writeAPIKey = "WriteAPIKey";  // Write API Key del canal. Coloca el API del escritura del canal que creaste en ThingSpeak
