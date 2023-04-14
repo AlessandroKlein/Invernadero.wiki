@@ -27,15 +27,15 @@ A continuación se presenta una lista con las variables modificables y una breve
 
     #define sensoresactua 500     // Tiempo de actualización de los sensores
 
-    #define acHumedad 500         // Tiempo de actualización de la Humedad
+    #define acHumedad 500         // Tiempo de actualización de la medición de la humedad del suelo. Para realizar la comparación si esta dentro del parámetro indicado 
 
-    #define acTemperatura 500     // Tiempo de actualización de la Temperatura interna
+    #define acTemperatura 500     // Tiempo de actualización de la nueva medición de la temperatura. Para realizar la comparación si esta dentro del parámetro indicado 
 
-    #define acLuz 500             // Tiempo de actualización de la Luz
+    #define acLuz 500             // Tiempo de actualización del modulo de comparación de la iluminación
 
-    #define acLCD 1000            // Tiempo de actualización del LCD
+    #define acLCD 1000            // Tiempo de actualización de los datos que se muestra en el LCD
 
-    #define acThingSpeak 2000     // Tiempo de actualización de ThingSpeak
+    #define acThingSpeak 2000     // Tiempo de actualización de los datos de ThingSpeak
 
     #define horaamanecer 8        // Establece la hora del amanecer para la iluminación
 
