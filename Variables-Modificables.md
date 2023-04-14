@@ -7,6 +7,7 @@ Los pines 21 y 22 no se utilizan en este proyecto ya que están reservados para 
 A continuación se presenta una lista con las variables modificables y una breve descripción de su función:
 
 
+## Definición de los pines donde se conecten los sensores y los relés
 
     #define humedad_pin 32    // Pin del sensor de humedad del suelo
 
@@ -22,7 +23,7 @@ A continuación se presenta una lista con las variables modificables y una breve
 
     #define ventilacionpin 0  // Pin del relé 3 (Ventilación)
 
-//________________________Definición de los tiempo de actualización__________________________
+## Definición de los tiempo de actualización
 
     #define sensoresactua 500     // Tiempo de actualización de los sensores
 
@@ -44,7 +45,7 @@ A continuación se presenta una lista con las variables modificables y una breve
 
     #define actualizacion_web_tiempo 5 // Tiempo que pasa para la actualización de la pagina web
 
-//___________________________________________________________________________________________
+## Datos de WiFi y de zona horaria
 
     const char* ssid = "ssid";                // SSID del router. Nombre de la conexión a internet.
 
@@ -56,7 +57,7 @@ A continuación se presenta una lista con las variables modificables y una breve
 
     const int daylightOffset_sec = 0;         // Desfase horario de horario de verano (en segundos).
 
-//___________________________________________________________________________________________
+## Datos del canal de ThingSpeak
 
     unsigned long channelID = 999999;         // ID del canal. Coloca el id del canal que creaste en ThingSpeak
 
