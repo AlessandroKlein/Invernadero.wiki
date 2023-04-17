@@ -72,3 +72,11 @@ A continuación se presenta una lista con las variables modificables y una breve
     unsigned long channelID = 999999;         // ID del canal. Coloca el id del canal que creaste en ThingSpeak
 
     const char* writeAPIKey = "WriteAPIKey";  // Write API Key del canal. Coloca el API del escritura del canal que creaste en ThingSpeak
+
+
+# V15 en adelante
+
+## Datos del canal de Adafruit IO
+
+    #define IO_USERNAME "your_username"  // Remplazar por el nombre de usuario que tienes en Adafruit IO
+    #define IO_KEY "your_key"            // En Adafruit IO se encuentra con el nombre Active Key
