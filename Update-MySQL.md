@@ -1,4 +1,4 @@
-Se recomienda utilizar 000webhostapp o cualquier servidor que acepte JavaScript
+Se recomienda utilizar 000webhostapp o cualquier servidor que no devuelva codigo con JavaScript
 
 Update MySQL
 
