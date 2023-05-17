@@ -2,7 +2,7 @@ Se recomienda utilizar 000webhostapp o cualquier servidor que no devuelva codigo
 
 Update MySQL
 
-Name: insert_data.php
+## Name: insert_data.php
     
     <?php
     // Datos de la base de datos
@@ -61,7 +61,7 @@ Name: insert_data.php
     ?>
 
 
-Configuración del SQL
+## Configuración del SQL
 
     CREATE TABLE invernadero (
       id INT(11) AUTO_INCREMENT PRIMARY KEY,
