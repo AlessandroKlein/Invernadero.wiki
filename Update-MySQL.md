@@ -1,6 +1,7 @@
 Update MySQL
 
 Name: insert_data.php
+    
     <?php
     // Datos de la base de datos
     $servername = "localhost";
