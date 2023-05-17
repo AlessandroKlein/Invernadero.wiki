@@ -38,7 +38,7 @@ Name: insert_data.php
     }
 
     // Crear la consulta SQL para insertar los datos
-    $sql = "INSERT INTO tu-tabla (sensor1, sensor2, sensor3, sensor4, temp_lm35, temp, humidity, co2, ch4, lpg, bmp_temp, bmp_presion, bmp_altitud,         fecha_hora) 
+    $sql = "INSERT INTO invernadero (sensor1, sensor2, sensor3, sensor4, temp_lm35, temp, humidity, co2, ch4, lpg, bmp_temp, bmp_presion, bmp_altitud,         fecha_hora) 
             VALUES ('$sensor1Value', '$sensor2Value', '$sensor3Value', '$sensor4Value', '$tempValuelm35', '$tempValue', '$humidityValue', '$co2', '$ch4',     '$lpg', '$bmp_temp', '$bmp_presion', '$bmp_altitud', '$fechaHora')";
 
     // Ejecutar la consulta SQL
@@ -59,3 +59,24 @@ Name: insert_data.php
     // Cerrar la conexión a la base de datos
     $conn->close();
     ?>
+
+
+Configuración del SQL
+
+    CREATE TABLE invernadero (
+      id INT(11) AUTO_INCREMENT PRIMARY KEY,
+      sensor1 FLOAT,
+      sensor2 FLOAT,
+      sensor3 FLOAT,
+      sensor4 FLOAT,
+      temp_lm35 FLOAT,
+      temp FLOAT,
+      humidity FLOAT,
+      co2 FLOAT,
+      ch4 FLOAT,
+      lpg FLOAT,
+      bmp_temp FLOAT,
+      bmp_presion FLOAT,
+      bmp_altitud FLOAT,
+      fecha_hora DATETIME
+    );
