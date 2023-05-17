@@ -1,3 +1,5 @@
+Se recomienda utilizar 000webhostapp o cualquier servidor que acepte JavaScript
+
 Update MySQL
 
 Name: insert_data.php
