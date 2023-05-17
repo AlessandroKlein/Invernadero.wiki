@@ -80,3 +80,68 @@ Update MySQL
       bmp_altitud FLOAT,
       fecha_hora DATETIME
     );
+
+
+Mostrar los datos del servidor MySQL:
+
+    <?php
+    // Datos de la base de datos
+    $servername = "localhost";
+    $username = "tu-usuario";
+    $password = "tu-contraseña";
+    $dbname = "nombre-de-la-base-de-datos";
+
+    // Función para recargar la página después de 5 segundos
+    echo '<script>
+    setTimeout(function() {
+        location.reload();
+    }, 5000); // 5000 milisegundos = 5 segundos
+    </script>';
+
+    // Crear la conexión a la base de datos
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Verificar la conexión
+    if ($conn->connect_error) {
+        die("Error al conectar a la base de datos: " . $conn->connect_error);
+    }
+
+    // Consulta SQL para obtener los datos
+    $sql = "SELECT * FROM invernadero";
+    $result = $conn->query($sql);
+
+    // Comprobar si se encontraron registros
+    if ($result->num_rows > 0) {
+        // Generar el HTML para mostrar los datos
+        echo "<table>";
+        echo "<tr><th>ID</th><th>Sensor de Humedad del suelo zona 1</th><th>Sensor de Humedad del suelo zona  2</th><th>Sensor de Humedad del suelo zona 3</th><th>Sensor de Humedad del suelo zona 4</th><th>Temp LM35</th><th>Temp</th><th>Humidity</th><th>CO2</th>    <th>CH4</th><th>LPG</th><th>BMP Temp</th><th>BMP Presion</th><th>BMP Altitud</th><th>Fecha y Hora</th></tr>";
+
+        // Recorrer los registros y mostrarlos en filas de la tabla
+        while ($row = $result->fetch_assoc()) {
+            echo "<tr>";
+            echo "<td>" . $row["id"] . "</td>";
+            echo "<td>" . $row["sensor1"] . "</td>";
+            echo "<td>" . $row["sensor2"] . "</td>";
+            echo "<td>" . $row["sensor3"] . "</td>";
+            echo "<td>" . $row["sensor4"] . "</td>";
+            echo "<td>" . $row["temp_lm35"] . "</td>";
+            echo "<td>" . $row["temp"] . "</td>";
+            echo "<td>" . $row["humidity"] . "</td>";
+            echo "<td>" . $row["co2"] . "</td>";
+            echo "<td>" . $row["ch4"] . "</td>";
+            echo "<td>" . $row["lpg"] . "</td>";
+            echo "<td>" . $row["bmp_temp"] . "</td>";
+            echo "<td>" . $row["bmp_presion"] . "</td>";
+            echo "<td>" . $row["bmp_altitud"] . "</td>";
+            echo "<td>" . $row["fecha_hora"] . "</td>";
+            echo "</tr>";
+        }
+
+        echo "</table>";
+    } else {
+        echo "No se encontraron registros";
+    }
+
+    // Cerrar la conexión a la base de datos
+    $conn->close();
+    ?>
