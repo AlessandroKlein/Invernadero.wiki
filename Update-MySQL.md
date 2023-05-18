@@ -82,7 +82,7 @@ Update MySQL
     );
 
 
-Mostrar los datos del servidor MySQL:
+## Mostrar los datos del servidor MySQL:
 
     <?php
     // Datos de la base de datos
