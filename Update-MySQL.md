@@ -3,6 +3,8 @@ Se recomienda utilizar 000webhostapp o cualquier servidor que no devuelva codigo
 Update MySQL
 
 ## Name: insert_data.php
+
+### (Si estas entrando desde el navegador a esta pagina va a andar errores de que no están declarada las variables)
     
     <?php
     // Datos de la base de datos
