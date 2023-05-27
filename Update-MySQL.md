@@ -151,44 +151,62 @@ Update MySQL
 
 ## V2
 
-<?php
-// Configuración de la conexión a MySQL
-$host = 'localhost';
-$username = 'tu_usuario';
-$password = 'tu_contraseña';
-$database = 'mi_base_de_datos';
+    <?php
+    // Configuración de la conexión a MySQL
+    $host = 'localhost';
+    $username = 'tu_usuario';
+    $password = 'tu_contraseña';
+    $database = 'mi_base_de_datos';
 
-// Conexión a MySQL
-$conn = mysqli_connect($host, $username, $password, $database);
-if (!$conn) {
-  die('Error al conectar a MySQL: ' . mysqli_connect_error());
-}
+    // Conexión a MySQL
+    $conn = mysqli_connect($host, $username, $password, $database);
+    if (!$conn) {
+      die('Error al conectar a MySQL: ' . mysqli_connect_error());
+    }
 
-// Obtener datos desde la solicitud POST
-$sensor1Value = $_POST['sensor1Value'];
-$sensor2Value = $_POST['sensor2Value'];
-$sensor3Value = $_POST['sensor3Value'];
-$sensor4Value = $_POST['sensor4Value'];
-$tempValuelm35 = $_POST['tempValuelm35'];
-$tempValue = $_POST['tempValue'];
-$humidityValue = $_POST['humidityValue'];
-$co2 = $_POST['co2'];
-$ch4 = $_POST['ch4'];
-$lpg = $_POST['lpg'];
-$bmp_temp = $_POST['bmp_temp'];
-$bmp_presion = $_POST['bmp_presion'];
-$bmp_altitud = $_POST['bmp_altitud'];
+    // Obtener datos desde la solicitud POST
+    $sensor1Value = $_POST['sensor1Value'];
+    $sensor2Value = $_POST['sensor2Value'];
+    $sensor3Value = $_POST['sensor3Value'];
+    $sensor4Value = $_POST['sensor4Value'];
+    $tempValuelm35 = $_POST['tempValuelm35'];
+    $tempValue = $_POST['tempValue'];
+    $humidityValue = $_POST['humidityValue'];
+    $co2 = $_POST['co2'];
+    $ch4 = $_POST['ch4'];
+    $lpg = $_POST['lpg'];
+    $bmp_temp = $_POST['bmp_temp'];
+    $bmp_presion = $_POST['bmp_presion'];
+    $bmp_altitud = $_POST['bmp_altitud'];
 
-// Insertar los datos en la base de datos
-$sql = "INSERT INTO data (sensor1Value, sensor2Value, sensor3Value, sensor4Value, tempValuelm35, tempValue, humidityValue, co2, ch4, lpg, bmp_temp, bmp_presion, bmp_altitud) 
-        VALUES ('$sensor1Value', '$sensor2Value', '$sensor3Value', '$sensor4Value', '$tempValuelm35', '$tempValue', '$humidityValue', '$co2', '$ch4', '$lpg', '$bmp_temp', '$bmp_presion', '$bmp_altitud')";
+    // Insertar los datos en la base de datos
+    $sql = "INSERT INTO data (sensor1Value, sensor2Value, sensor3Value, sensor4Value, tempValuelm35, tempValue, humidityValue, co2, ch4, lpg, bmp_temp,         bmp_presion, bmp_altitud) 
+            VALUES ('$sensor1Value', '$sensor2Value', '$sensor3Value', '$sensor4Value', '$tempValuelm35', '$tempValue', '$humidityValue', '$co2', '$ch4', '$lpg', '$bmp_temp', '$bmp_presion', '$bmp_altitud')";
 
-if (mysqli_query($conn, $sql)) {
-  echo "Datos insertados correctamente en la base de datos.";
-} else {
-  echo "Error al insertar los datos: " . mysqli_error($conn);
-}
+    if (mysqli_query($conn, $sql)) {
+      echo "Datos insertados correctamente en la base de datos.";
+    } else {
+      echo "Error al insertar los datos: " . mysqli_error($conn);
+    }
 
-// Cerrar la conexión a MySQL
-mysqli_close($conn);
-?>
+    // Cerrar la conexión a MySQL
+    mysqli_close($conn);
+    ?>
+
+    CREATE TABLE datos (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      sensor1Value FLOAT,
+      sensor2Value FLOAT,
+      sensor3Value FLOAT,
+      sensor4Value FLOAT,
+      tempValuelm35 FLOAT,
+      tempValue FLOAT,
+      humidityValue FLOAT,
+      co2 FLOAT,
+      ch4 FLOAT,
+      lpg FLOAT,
+      bmp_temp FLOAT,
+      bmp_presion FLOAT,
+      bmp_altitud FLOAT
+    );
+
