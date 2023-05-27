@@ -322,3 +322,85 @@ Update MySQL
         process.exit(1);
       });
 
+# JS y MySQL
+
+    // Importar los módulos necesarios
+    const express = require('express');
+    const bodyParser = require('body-parser');
+    const mysql = require('mysql');
+
+    // Configurar la conexión a MySQL
+    const connection = mysql.createConnection({
+      host: 'localhost',
+      user: 'tu_usuario',
+      password: 'tu_contraseña',
+      database: 'mi_base_de_datos'
+    });
+
+    // Conectar a MySQL
+    connection.connect((err) => {
+      if (err) {
+        console.error('Error al conectar a MySQL:', err);
+        process.exit(1);
+      }
+      console.log('Conectado a MySQL');
+    });
+
+    // Crear la aplicación Express
+    const app = express();
+
+    // Configurar el middleware body-parser
+    app.use(bodyParser.urlencoded({ extended: true }));
+    app.use(bodyParser.json());
+
+    // Definir las rutas de la API
+    app.get('/api/data', (req, res) => {
+      // Consultar los datos en la base de datos
+      connection.query('SELECT * FROM data', (err, results) => {
+        if (err) {
+          console.error('Error al consultar los datos:', err);
+          res.status(500).json({ error: 'Error al consultar los datos' });
+          return;
+        }
+
+        res.json(results);
+      });
+    });
+
+    app.post('/api/data', (req, res) => {
+      // Obtener los datos enviados desde el ESP32
+      const { sensor1Value, sensor2Value, sensor3Value, sensor4Value, tempValuelm35, tempValue, humidityValue, co2, ch4, lpg, bmp_temp, bmp_presion, bmp_altitud } = req.body;
+
+      // Insertar los datos en la base de datos
+      const data = {
+        sensor1Value,
+        sensor2Value,
+        sensor3Value,
+        sensor4Value,
+        tempValuelm35,
+        tempValue,
+        humidityValue,
+        co2,
+        ch4,
+        lpg,
+        bmp_temp,
+        bmp_presion,
+        bmp_altitud
+      };
+
+      connection.query('INSERT INTO data SET ?', data, (err, result) => {
+        if (err) {
+          console.error('Error al insertar los datos:', err);
+          res.status(500).json({ error: 'Error al insertar los datos' });
+          return;
+        }
+
+        res.sendStatus(201);
+      });
+    });
+
+    // Iniciar el servidor
+    const port = 3000;
+    app.listen(port, () => {
+      console.log(`Servidor escuchando en el puerto ${port}`);
+    });
