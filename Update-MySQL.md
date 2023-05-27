@@ -149,7 +149,9 @@ Update MySQL
     ?>
 
 
-## V2
+# V2
+
+## PHP y MySQL
 
     <?php
     // Configuración de la conexión a MySQL
@@ -209,4 +211,96 @@ Update MySQL
       bmp_presion FLOAT,
       bmp_altitud FLOAT
     );
+
+## JS y MongoDB 
+
+    // Importar los módulos requeridos
+    const express = require('express');
+    const bodyParser = require('body-parser');
+    const mongoose = require('mongoose');
+
+    // Configurar la aplicación Express
+    const app = express();
+
+    // Configurar el middleware de body-parser
+    app.use(bodyParser.urlencoded({ extended: true }));
+    app.use(bodyParser.json());
+
+    // Conectar a MongoDB
+    mongoose.connect('mongodb://localhost/mi_basededatos', { useNewUrlParser: true, useUnifiedTopology: true })
+      .then(() => {
+        console.log('Conectado a MongoDB');
+      })
+      .catch((err) => {
+        console.error('Error al conectar a MongoDB', err);
+        process.exit(1);
+      });
+
+    // Definir un esquema para los datos
+    const dataSchema = new mongoose.Schema({
+      sensor1Value: Number,
+      sensor2Value: Number,
+      sensor3Value: Number,
+      sensor4Value: Number,
+      tempValuelm35: Number,
+      tempValue: Number,
+      humidityValue: Number,
+      co2: Number,
+      ch4: Number,
+      lpg: Number,
+      bmp_temp: Number,
+      bmp_presion: Number,
+      bmp_altitud: Number
+    });
+
+    // Crear un modelo basado en el esquema
+    const Data = mongoose.model('Data', dataSchema);
+
+    // Definir rutas de la API
+    app.get('/api/data', (req, res) => {
+      // Obtener los datos de la base de datos
+      Data.find()
+        .then((data) => {
+          res.json(data);
+        })
+        .catch((err) => {
+          console.error('Error al obtener los datos', err);
+          res.status(500).json({ error: 'Error al obtener los datos' });
+        });
+    });
+
+    app.post('/api/data', (req, res) => {
+      // Crear un nuevo objeto de datos
+      const newData = new Data({
+        sensor1Value: req.body.sensor1Value,
+        sensor2Value: req.body.sensor2Value,
+        sensor3Value: req.body.sensor3Value,
+        sensor4Value: req.body.sensor4Value,
+        tempValuelm35: req.body.tempValuelm35,
+        tempValue: req.body.tempValue,
+        humidityValue: req.body.humidityValue,
+        co2: req.body.co2,
+        ch4: req.body.ch4,
+        lpg: req.body.lpg,
+        bmp_temp: req.body.bmp_temp,
+        bmp_presion: req.body.bmp_presion,
+        bmp_altitud: req.body.bmp_altitud
+      });
+
+      // Guardar el nuevo objeto de datos en la base de datos
+      newData.save()
+        .then(() => {
+          res.sendStatus(201);
+        })
+        .catch((err) => {
+          console.error('Error al guardar los datos', err);
+          res.status(500).json({ error: 'Error al guardar los datos' });
+        });
+    });
+
+    // Iniciar el servidor
+    const puerto = 3000;
+    app.listen(puerto, () => {
+      console.log(`Servidor escuchando en el puerto ${puerto}`);
+    });
 
