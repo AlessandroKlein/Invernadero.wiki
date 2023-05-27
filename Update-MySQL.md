@@ -180,7 +180,7 @@ Update MySQL
     $bmp_altitud = $_POST['bmp_altitud'];
 
     // Insertar los datos en la base de datos
-    $sql = "INSERT INTO data (sensor1Value, sensor2Value, sensor3Value, sensor4Value, tempValuelm35, tempValue, humidityValue, co2, ch4, lpg, bmp_temp,         bmp_presion, bmp_altitud) 
+    $sql = "INSERT INTO datos (sensor1Value, sensor2Value, sensor3Value, sensor4Value, tempValuelm35, tempValue, humidityValue, co2, ch4, lpg, bmp_temp,         bmp_presion, bmp_altitud) 
             VALUES ('$sensor1Value', '$sensor2Value', '$sensor3Value', '$sensor4Value', '$tempValuelm35', '$tempValue', '$humidityValue', '$co2', '$ch4', '$lpg', '$bmp_temp', '$bmp_presion', '$bmp_altitud')";
 
     if (mysqli_query($conn, $sql)) {
