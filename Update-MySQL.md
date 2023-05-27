@@ -304,3 +304,21 @@ Update MySQL
       console.log(`Servidor escuchando en el puerto ${puerto}`);
     });
 
+## MongoDB 
+
+    // Importar el módulo mongoose
+    const mongoose = require('mongoose');
+
+    // Conectar a la base de datos MongoDB
+    mongoose.connect('mongodb://localhost/nombre_basedatos', {
+      useNewUrlParser: true,
+      useUnifiedTopology: true
+    })
+      .then(() => {
+        console.log('Conectado a MongoDB');
+      })
+      .catch((err) => {
+        console.error('Error al conectar a MongoDB', err);
+        process.exit(1);
+      });
+
