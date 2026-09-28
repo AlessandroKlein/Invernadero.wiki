@@ -1,17 +1,47 @@
-## Materiales
+# Plataforma modular de automatización de invernadero (ESP32)
 
-- [Materiales link](https://github.com/AlessandroKlein/Invernadero/wiki/Inicio)
+Sistema electrónico modular para supervisión, automatización y control de
+invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
+sin necesidad de recompilar el firmware.
 
-## Sensores
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.1.0 | **Hardware:** rev0
 
-- [Sensores link](https://github.com/AlessandroKlein/Invernadero/wiki/Sensores)
+## Características principales
 
-## Variables Modificables
+- **Firmware único** para cualquier instalación (interior/exterior, con o sin CO₂, pH, EC, techo, etc.).
+- **Configuración no volátil** (NVS/JSON) editable por API REST y página web.
+- **Autonomía total**: el ESP32 controla localmente aunque no haya servidor ni Internet.
+- **API REST** (`/api/v1/...`), **WebSocket** en tiempo real y **MQTT**.
+- **OTA** con doble partición y rollback.
+- **Multiprotocolo**: I²C, SPI, 1-Wire, ADC, GPIO, RS485/Modbus RTU.
 
-- [Variables Modificables link](https://github.com/AlessandroKlein/Invernadero/wiki/Variables-Modificables)
+## Índice
 
-## Nuevas variables Modificables
-- [Actualización V15 link](https://github.com/AlessandroKlein/Invernadero/wiki/Variables-Modificables#v15-en-adelante)
+- [Arquitectura](Arquitectura)
+- [Hardware y pines](Hardware-y-Pines)
+- [Materiales](Materiales)
+- [Sensores](Sensores)
+- [Actuadores y salidas](Actuadores-y-Salidas)
+- [Configuración](Configuracion)
+- [Variables modificables](Variables-Modificables)
+- [API REST](API-REST)
+- [MQTT y WebSocket](MQTT-y-WebSocket)
+- [Identidad y estados](Identidad-y-Estados)
+- [OTA y actualización](OTA-y-Actualizacion)
+- [Compilación y flasheo](Compilacion)
 
-## Conexión a wifi auto generado
-- [Link](https://github.com/AlessandroKlein/Invernadero/wiki/Conexi%C3%B3n-a-wifi-auto-generado)
+## Acceso rápido
+
+| Servicio | Dirección |
+|----------|-----------|
+| Web local | `http://invernadero.local` (o IP del ESP32) |
+| API REST | `http://<IP>/api/v1/...` (puerto 80) |
+| WebSocket | `ws://<IP>:81/ws` |
+| AP de configuración | `Invernadero-AP` / contraseña `invernadero` |
+| OTA (ArduinoOTA) | hostname configurado (por defecto `invernadero`) |
+
+## Repositorio
+
+- Código: https://github.com/AlessandroKlein/Invernadero
+- Especificación completa: `README.md` (200 secciones).
+- Manifest de firmware: `firmware_manifest.json`.

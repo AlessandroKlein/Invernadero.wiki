@@ -1,0 +1,59 @@
+# OTA y actualización
+
+> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-09-28
+
+## 1. Actualización OTA
+
+- ArduinoOTA (hostname configurado, por defecto `invernadero`).
+- Doble partición (app0/app1) → rollback automático si el firmware nuevo no arranca.
+- Al finalizar la OTA se confirma el firmware (`esp_ota_mark_app_valid_cancel_rollback`).
+
+## 2. Tabla de particiones
+
+En `partitions/`:
+
+| Archivo | Flash | app0/app1 | SPIFFS |
+|---------|-------|-----------|--------|
+| `default.csv` | 4 MB | 1,25 MB c/u | 1,375 MB |
+| `default_8MB.csv` | 8 MB | 3,19 MB c/u | 1,5 MB |
+| `default_16MB.csv` | 16 MB | 6,25 MB c/u | 3,375 MB |
+
+Referenciada en `platformio.ini` con `board_build.partitions = partitions/default.csv`.
+Para N8/N16 cambiar a `default_8MB.csv` / `default_16MB.csv`.
+
+> Nota: con 4 MB el firmware actual ocupa ~73 % de la partición de app; para
+> mayor margen se recomienda módulo de 8 o 16 MB.
+
+## 3. Manifest de firmware
+
+`firmware_manifest.json` (alojado en GitHub) para actualización controlada:
+
+```json
+{
+  "project": "Invernadero",
+  "channel": "stable",
+  "version": "3.1.0",
+  "release_date": "2026-09-28",
+  "firmware_url": "https://.../firmware.bin",
+  "sha256": "...",
+  "release_notes_url": "https://...",
+  "min_bootloader": "1.0.0",
+  "min_hardware": "rev0",
+  "hardware_profile": "ESP32-GH-V1",
+  "config_schema": 1,
+  "protocol": 1
+}
+```
+
+## 4. Canales de actualización
+
+`stable` (por defecto), `beta`, `development` (campo `update_channel`).
+
+## 5. Proceso de rollback
+
+```
+Descarga → Verificación SHA-256 → Instalación → Reinicio →
+Boot de prueba → Health Check → OK=CONFIRMAR / ERROR=ROLLBACK
+```
+
+Nunca se considera exitosa una actualización solo por haberse descargado.

@@ -1,0 +1,55 @@
+# Configuración
+
+> **Tipo:** Web/API | **Estado:** Estable | **Fecha:** 2026-09-28
+
+## 1. Principio
+
+La configuración se guarda en **NVS** como JSON y es editable por la página web y
+por la API (`PUT /api/v1/config`). No es necesario recompilar el firmware.
+
+Deshabilitar un elemento significa "no se utiliza" (no provoca GPIO flotante ni
+salidas accidentales). Al arrancar, todas las salidas van a estado seguro y luego
+se carga configuración → hardware → sensores → automatización.
+
+## 2. Fuente de configuración
+
+| `configuration_source` | Quién administra |
+|------------------------|------------------|
+| `LOCAL` | Página web del ESP32 |
+| `CENTRAL` | Servidor central (la web local queda en solo lectura) |
+
+## 3. Versionado y rollback
+
+- `config_version` se incrementa en cada cambio.
+- Se guardan **CONFIG ACTUAL** y **CONFIG ANTERIOR** (rollback).
+- Rollback vía `POST /api/v1/config/rollback`.
+
+## 4. Niveles de reset
+
+`POST /api/v1/reset` con `{"level": "..."}`:
+
+| Nivel | Efecto |
+|-------|--------|
+| `network` | Restaura solo red/servidor/RS485 |
+| `automation` | Restaura solo funciones y control |
+| `factory` | Restablecimiento total de fábrica |
+
+## 5. Valores por defecto (seguros)
+
+- Temperatura: 18 / 24 / 28 °C (emergencia 35 °C), histéresis 2 °C.
+- Humedad: 55 / 70 / 85 %, histéresis 5 %.
+- Suelo: 35 / 55 / 70 %.
+- Riego automático deshabilitado hasta configuración.
+- CO₂, calefacción, techo e iluminación deshabilitados por defecto.
+
+## 6. Conectividad inicial
+
+1. ESP32 sin SSID configurado → arranca **Access Point** `Invernadero-AP` / `invernadero`.
+2. El usuario configura WiFi → se une a la red local.
+3. `mDNS`: `http://invernadero.local` (hostname configurable).
+4. Si no conecta en 15 s, vuelve al AP de configuración.
+
+## 7. Modo simulación
+
+`simulation = true` genera datos sintéticos (temperatura, humedad, pH, EC, CO₂,
+nivel, caudal) sin hardware, para probar la plataforma.

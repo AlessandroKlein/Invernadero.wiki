@@ -1,0 +1,15 @@
+# Invernadero ESP32
+
+- [Inicio](Home)
+- [Arquitectura](Arquitectura)
+- [Hardware y pines](Hardware-y-Pines)
+- [Materiales](Materiales)
+- [Sensores](Sensores)
+- [Actuadores y salidas](Actuadores-y-Salidas)
+- [Configuración](Configuracion)
+- [Variables modificables](Variables-Modificables)
+- [API REST](API-REST)
+- [MQTT y WebSocket](MQTT-y-WebSocket)
+- [Identidad y estados](Identidad-y-Estados)
+- [OTA y actualización](OTA-y-Actualizacion)
+- [Compilación y flasheo](Compilacion)

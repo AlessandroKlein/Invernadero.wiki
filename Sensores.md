@@ -1,19 +1,65 @@
-# Modulo Sensor Mq9 Gas Combustible Y Monóxido Carbono
+# Sensores
 
-El módulo del sensor MQ-9 es un sensor de gas utilizado para detectar niveles de monóxido de carbono (CO) y gases combustibles como el metano y el butano. El sensor MQ-9 se basa en la tecnología de sensor de óxido de metal semiconductivo (MOS), que detecta los gases por su capacidad para oxidarse en la superficie del sensor. El módulo MQ-9 también cuenta con un circuito de amplificación integrado y una salida analógica, lo que permite una fácil integración con microcontroladores y sistemas de medición de gas. El módulo MQ-9 es ampliamente utilizado en aplicaciones de seguridad, monitoreo de calidad del aire y sistemas de control de combustión en entornos industriales.
+> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-09-28
 
-# Modulo Sensor De Humedad De Suelo Tierra Arduino Pic Avr
+Todos los sensores son opcionales y se habilitan por configuración. Un sensor no
+instalado nunca aparece como error en la web: se distingue entre
+**NO INSTALADO / DESHABILITADO / SIN COMUNICACIÓN / ERROR / VÁLIDO / FUERA DE RANGO**.
 
-El código "Módulo Sensor de Humedad de Suelo Tierra Arduino PIC AVR" se refiere a un programa utilizado para leer y medir la humedad del suelo utilizando un sensor de humedad de suelo. Este sensor es comúnmente utilizado en proyectos de jardinería y agricultura para monitorear el nivel de humedad del suelo y garantizar el crecimiento saludable de las plantas.
+## 1. Temperatura y humedad (SHT31 / AHT20)
 
-El código se puede utilizar en varios microcontroladores como Arduino, PIC o AVR y generalmente utiliza un algoritmo de calibración para obtener una medición precisa de la humedad del suelo. El sensor se conecta a un pin analógico del microcontrolador y, a través del código, se lee el valor analógico que corresponde a la humedad del suelo.
+- **SHT31**: I²C (0x44), ±0,2 °C / ±2 %RH, 0–100 %RH, 2,4–5,5 V.
+- **AHT20** (alternativa económica): I²C (0x38).
+- Abstracción `TempHumSensor` → las reglas no dependen del modelo físico.
 
-Este código es una herramienta útil para proyectos de monitoreo de humedad del suelo y se puede personalizar para adaptarse a diferentes necesidades y configuraciones de hardware.
+## 2. DS18B20 (1-Wire)
 
-# Sensor Analógico Temperatura Lm35dz Lm35d Lm35 To92
+- Bus en GPIO 4 con **una** resistencia de 4,7 kΩ común a todos (a 3,3 V).
+- Múltiples sensores en el mismo bus (agua, tanque, sustrato, tuberías, exterior).
+- ±0,5 °C entre -10 y 85 °C.
 
-El código que mencionas parece hacer referencia a un sensor de temperatura analógico llamado LM35DZ. Este tipo de sensor se utiliza para medir la temperatura en grados Celsius y es popular debido a su alta precisión y facilidad de uso. El LM35DZ tiene un rango de medición de -55 a +150 grados Celsius, y su señal de salida es lineal con una sensibilidad de 10 mV por grado Celsius. El paquete TO-92 se refiere al tipo de encapsulado del sensor, que es comúnmente utilizado en circuitos electrónicos. En resumen, el código que mencionas se refiere a un sensor analógico de temperatura muy utilizado en proyectos de electrónica y programación.
+## 3. Humedad de suelo (capacitivo + ADS1115)
 
-# Presión Y Temperatura Modulo Sensor Arduino Modelo Bmp280
+- ADS1115: 16 bits, 4 canales (A0..A3 → zona 1..4).
+- Lecturas **no** son % universal: se calibran por zona (seco/húmedo).
+- Ejemplo: lectura seca 2850 / húmeda 1450 → 0 % = seco, 100 % = húmedo de calibración.
 
-El código "Presión Y Temperatura Modulo Sensor Arduino Modelo Bmp280" probablemente se refiere a un código que se utiliza para leer y procesar los datos de un sensor BMP280 de presión y temperatura conectado a un microcontrolador Arduino. Este sensor utiliza tecnología de sensor de silicio y puede medir la presión barométrica y la temperatura con alta precisión y exactitud. El código puede incluir la inicialización del sensor, la configuración de la conexión de comunicación con el Arduino y la lectura y procesamiento de los datos del sensor. Este tipo de sensor es comúnmente utilizado en proyectos de meteorología, monitoreo ambiental y control de procesos.
+## 4. Iluminación (BH1750)
+
+- I²C (0x23), lux. Entrada genérica `LightSensor`.
+- Se diferencia **lux** de **PPFD** (no asumir lux = PPFD).
+
+## 5. CO₂ (SCD40/SCD41) — opcional
+
+- I²C (0x62). Se activa/desactiva toda la lógica relacionada desde la configuración.
+
+## 6. Nivel del depósito
+
+- **Continuo**: ultrasónico impermeable (TRIG=25, ECHO=26).
+- **Seguridad**: flotadores FLOAT_LOW (32) y FLOAT_HIGH (33).
+
+## 7. Caudal (pulsos)
+
+- Caudalímetro con salida por pulsos en GPIO 34 (con optoacoplador a 3,3 V).
+- Calcula L/min, L/h y litros acumulados. Protege la bomba (sin caudal → parada).
+
+## 8. Lluvia y viento (pulsos)
+
+- Pluviómetro en GPIO 35 (mm acumulados) y anemómetro en GPIO 36 (km/h).
+- Usados por el techo: cierre por lluvia / cierre por viento.
+
+## 9. pH
+
+- **Analógico** (DFRobot SEN0161/SEN024) vía ADS1115, con calibración pH 4/7/10.
+- **Modbus** (transmisor RS485/Modbus RTU): `slave_id`, registro y escala configurables.
+- Siempre con estado válido/no válido (electrodo desconectado, valor imposible).
+
+## 10. EC (conductividad) — opcional
+
+- Prioriza Modbus RTU (µS→mS); admite entrada analógica ADS1115.
+
+## 11. Detección automática de hardware
+
+El firmware detecta SHT31, ADS1115, MCP23017, SCD41, DS18B20 (cantidad). La
+detección física **no** habilita funciones peligrosas: la activación requiere
+configuración/confirmación.

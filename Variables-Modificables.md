@@ -1,82 +1,84 @@
-En este apartado se encuentran todas las variables que se pueden modificar para personalizar el comportamiento del sistema de acuerdo a las necesidades del usuario.
+# Variables modificables (configuración JSON)
 
-Es importante destacar que si no se cuenta con experiencia en la modificación de variables, se recomienda no realizar cambios sin antes entender su función y el impacto que pueden tener en el sistema.
+> **Tipo:** Configuración | **Estado:** Estable | **Fecha:** 2026-09-28
 
-Los pines 21 y 22 no se utilizan en este proyecto ya que están reservados para la comunicación I2C, siendo éstos los pines SCL y SDA, respectivamente.
+Estructura completa del JSON de configuración (editable por `PUT /api/v1/config`).
 
-A continuación se presenta una lista con las variables modificables y una breve descripción de su función:
+## 1. Dispositivo e identidad
 
+| Campo | Tipo | Valor por defecto |
+|-------|------|-------------------|
+| `device.id` | string | `GH001` |
+| `device.name` | string | `Invernadero` |
+| `device.type` | int (0 interior, 1 exterior, 2 mixto) | `1` |
+| `device.greenhouse_id` | string | `GREENHOUSE-001` |
+| `config_version` | int | `1` (auto incrementado) |
+| `configuration_source` | `LOCAL`/`CENTRAL` | `LOCAL` |
+| `simulation` | bool | `false` |
+| `update_channel` | `stable`/`beta`/`development` | `stable` |
 
-## Definición de los pines donde se conecten los sensores y los relés
+## 2. Funciones habilitadas (`features`)
 
-    #define humedad_pin 15     // Pin del sensor de humedad del suelo
+`climate`, `irrigation`, `lighting`, `co2`, `heating`, `humidification`, `roof`,
+`windows`, `shade` (bool). Por defecto: `climate=true`, `irrigation=true`, resto `false`.
 
-    #define humedad_dos_pin 2  // Pin del sensor de humedad del suelo 2
+## 3. Clima (`climate`)
 
-    #define Lm35pin 0          // Pin del sensor de temperatura LM35DZ
+| Campo | Valor por defecto |
+|-------|-------------------|
+| `temp_min` / `temp_target` / `temp_max` | 18 / 24 / 28 |
+| `temp_emergency` | 35 |
+| `temp_hysteresis` | 2 |
+| `hum_min` / `hum_target` / `hum_max` | 55 / 70 / 85 |
+| `hum_hysteresis` | 5 |
 
-    #define dht_22 4           // Pin del sensor de temperatura y humedad DHT22
+## 4. Riego (`irrigation`)
 
-    #define sensormq9 16       // Define el pin analógico donde está conectado el sensor MQ-9
+| Campo | Valor por defecto |
+|-------|-------------------|
+| `soil_min` / `soil_target` | 35 / 55 |
+| `max_time_ms` | 900000 (15 min) |
+| `flow_min` | 1.0 (L/min) |
+| `flow_check_delay_ms` | 5000 |
 
-    #define buttonPin 13       // Define el pin del boton para cambiar el menu de la pantalla
+## 5. Ventilación / techo / iluminación
 
-// Rele pines
+| Bloque | Campos |
+|--------|--------|
+| `ventilation` | `on_temp` 28, `off_temp` 25, `hum_max` 85 |
+| `roof` | `open_temp` 28, `close_temp` 24, `close_on_rain` true, `close_on_wind` true, `wind_max` 30 |
+| `lighting` | `min_lux` 5000, `start_hour` 6, `end_hour` 22, `intensity` 80 |
 
-    #define bombapin 36        // Pin del relé 1 (Bomba de agua)
+## 6. Calibración (`calibration`)
 
-    #define bombadospin 39     // Pin del relé 2 (Bomba de agua 2)
+| Campo | Descripción |
+|-------|-------------|
+| `soil_dry[]` / `soil_wet[]` | ADC seco/húmedo por zona |
+| `ph4` / `ph7` / `ph10` | Tensión de patrones pH |
+| `flow_lpp` | Litros por pulso |
+| `rain_mmp` | mm por pulso |
+| `wind_khpp` | km/h por pulso |
+| `tank_depth` | Profundidad del tanque (cm) |
 
-    #define luzpin 34          // Pin del relé 3 (Iluminación)
+## 7. Red (`network`)
 
-    #define ventilacionpin 35  // Pin del relé 4 (Ventilación)
+`ssid`, `pass`, `hostname` (`invernadero`), `ap_ssid` (`Invernadero-AP`),
+`ap_pass` (`invernadero`), `mqtt_host`, `mqtt_port` (1883), `mqtt_user`,
+`mqtt_pass`, `ntp`, `tz` (-3), `timezone` (`America/Argentina/Buenos_Aires`),
+`dns1` (8.8.8.8), `dns2` (1.1.1.1), `central_managed` (false), `central_url`,
+`central_port` (443), `central_token`, `rs485_baud` (9600), `rs485_parity` (0),
+`rs485_stop` (1).
 
-## Definición de los tiempo de actualización
+## 8. Sensores habilitados (`sensors`)
 
-    #define sensoresactua 500     // Tiempo de actualización de los sensores
+`sht31`, `ds18b20`, `soil`, `light`, `co2`, `rain`, `wind`, `tank`, `flow`, `ph`,
+`ec`, `exterior` (bool). Por defecto: `sht31/ds18b20/soil/light/tank/flow=true`.
 
-    #define acHumedad 500         // Tiempo de actualización de la medición de la humedad del suelo. Para realizar la comparación si esta dentro del parámetro indicado 
+## 9. Actuadores (`actuators`)
 
-    #define acTemperatura 500     // Tiempo de actualización de la nueva medición de la temperatura. Para realizar la comparación si esta dentro del parámetro indicado 
+`pump` (bool), `valves` (4), `fans` (2), `extractors` (1), `lights` (1),
+`heater`/`humidifier`/`roof`/`window`/`shade` (bool, `false`).
 
-    #define acLuz 500             // Tiempo de actualización del modulo de comparación de la iluminación
+## 10. Zonas (`zones`)
 
-    #define acLCD 1000            // Tiempo de actualización de los datos que se muestra en el LCD
-
-    #define button_unlag 100            // Para evitar errores de pulsados
-
-    #define acThingSpeak 2000     // Tiempo de actualización de los datos de ThingSpeak
-
-    #define horaamanecer 8        // Establece la hora del amanecer para la iluminación
-
-    #define horaanochecer 18      // Establece la hora del anochecer para la iluminación
-
-    #define actualizacion_h 2000  // Tiempo de actualización de la hora en el serial
-
-    #define actualizacion_web_tiempo 5 // Tiempo que pasa para la actualización de la pagina web
-
-## Datos de WiFi y de zona horaria
-
-    const char* ssid = "ssid";                // SSID del router. Nombre de la conexión a internet.
-
-    const char* password = "password";        // Contraseña del router. Contraseña del internte.
-
-    const char* timeServer = "pool.ntp.org";  // Servidor NTP para el módulo de tiempo real.
-
-    const long gmtOffset_sec = -10800;        // Zona horaria (en segundos). Esta zona horaria es de Argentina.
-
-    const int daylightOffset_sec = 0;         // Desfase horario de horario de verano (en segundos).
-
-## Datos del canal de ThingSpeak
-
-    unsigned long channelID = 999999;         // ID del canal. Coloca el id del canal que creaste en ThingSpeak
-
-    const char* writeAPIKey = "WriteAPIKey";  // Write API Key del canal. Coloca el API del escritura del canal que creaste en ThingSpeak
-
-
-# V15 en adelante
-
-## Datos del canal de Adafruit IO
-
-    #define IO_USERNAME "your_username"  // Remplazar por el nombre de usuario que tienes en Adafruit IO
-    #define IO_KEY "your_key"            // En Adafruit IO se encuentra con el nombre Active Key
+Array de nombres: `["Zona 1","Zona 2","Zona 3","Zona 4", ...]` (máx. 8).
