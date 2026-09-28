@@ -28,6 +28,8 @@ sin necesidad de recompilar el firmware.
 - [MQTT y WebSocket](MQTT-y-WebSocket)
 - [Identidad y estados](Identidad-y-Estados)
 - [OTA y actualización](OTA-y-Actualizacion)
+- [Servidor central](Servidor-central)
+- [Evolución (V8/V9/V10)](Evolucion)
 - [Compilación y flasheo](Compilacion)
 
 ## Acceso rápido
@@ -43,5 +45,7 @@ sin necesidad de recompilar el firmware.
 ## Repositorio
 
 - Código: https://github.com/AlessandroKlein/Invernadero
-- Especificación completa: `README.md` (200 secciones).
+- Especificación completa: `README.md` (286 secciones).
+- Servidor central: carpeta `server/` (PHP + PostgreSQL + MQTT).
+- Dudas/decisiones: `docs/DUDAS-Y-DECISIONES.md`.
 - Manifest de firmware: `firmware_manifest.json`.

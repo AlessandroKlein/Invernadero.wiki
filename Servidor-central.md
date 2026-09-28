@@ -1,0 +1,78 @@
+# Servidor central
+
+> **Tipo:** Backend/Web | **Estado:** En desarrollo | **Fecha:** 2026-09-28
+
+## 1. Descripción
+
+Aplicación **independiente del firmware** que supervisa y administra múltiples
+invernaderos/ESP32. El ESP32 sigue siendo el controlador de campo autónomo; el
+servidor es la capa de supervisión, históricos, configuración, alarmas y OTA.
+
+## 2. Stack
+
+| Capa | Tecnología |
+|------|-----------|
+| Frontend | HTML + CSS + JS (Chart.js, mqtt.js por CDN) |
+| Backend / API | PHP 8.2 + Apache (front controller) |
+| Base de datos | PostgreSQL 16 |
+| Mensajería | Mosquitto (MQTT 1883 + WebSocket 9001) |
+| Orquestación | Docker Compose |
+
+## 3. Estructura (`server/`)
+
+```
+server/
+├── docker-compose.yml
+├── Dockerfile + apache.conf
+├── composer.json + .env.example
+├── config/config.php          # configuración (env)
+├── db/init/                   # 001-003 schema + 004 seed
+├── src/                       # Database, Auth, Response, Api (REST)
+├── public/                    # index.php (router) + dashboard
+├── mqtt/                      # mosquitto.conf + worker.php
+└── docs/ARQUITECTURA.md
+```
+
+## 4. Puesta en marcha
+
+```bash
+cd server
+cp .env.example .env
+docker compose up -d --build
+docker compose exec php php mqtt/worker.php   # bridge MQTT -> DB
+```
+
+- Dashboard: http://localhost:8080 · API: http://localhost:8080/api/v1
+- Adminer: http://localhost:8081 · MQTT: 1883 / WS 9001
+- Usuario por defecto: **admin / password**.
+
+## 5. Flujo de datos
+
+```
+ESP32 ──MQTT greenhouse/{id}/#──▶ Mosquitto ──▶ worker.php ──▶ PostgreSQL
+Dashboard ◀──API REST /api/v1/*── PHP/Apache ◀── PostgreSQL
+Dashboard ◀──MQTT over WebSocket (9001)── Mosquitto
+```
+
+## 6. API REST (resumen)
+
+`POST /api/v1/auth/login` (JWT) · `GET /api/v1/status` · `GET/POST /api/v1/greenhouses`
+· `GET /api/v1/devices` · `GET /api/v1/devices/{id}` · `.../{id}/sensors|actuators|alarms`
+· `GET/POST .../{id}/readings` · `GET/PUT .../{id}/shadow` · `GET/POST .../{id}/config`
+· `GET /api/v1/firmware` · `GET /api/v1/events`.
+
+## 7. Modelo de datos
+
+Separación **definición** vs **telemetría**: `devices`, `sensors`, `actuators`,
+`zones`, `greenhouses` (definición); `sensor_readings`, `actuator_states`, `events`,
+`alarms` (telemetría); `configurations` (versionada) y `device_shadow`
+(desired/reported). Ver `db/init/*.sql`.
+
+## 8. Seguridad
+
+JWT (Bearer) · contraseñas bcrypt (`password_hash`) · MQTT anónimo solo en
+desarrollo (habilitar usuario/clave + TLS/MQTTS en producción).
+
+## 9. Dudas / decisiones
+
+Ver `docs/DUDAS-Y-DECISIONES.md` y `server/docs/ARQUITECTURA.md`.
