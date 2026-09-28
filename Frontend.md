@@ -30,11 +30,12 @@ start docs\frontend-preview.html
 - Barra de aplicación, navegación lateral.
 - Tarjetas de sensor (tiles), actuadores, alarmas, tablas.
 - Roles (RBAC), chips de selección, login, modal, formularios.
+- Tema claro/oscuro (toggle + persistencia en `localStorage`).
 - Composición completa de la vista de dispositivo y la variante embebida del ESP32.
 
 ## 4. Release asociado
 
-- **`frontend-preview-v1.0.0`** (rama `frontend-preview`), con el HTML adjunto como artefacto.
+- **`frontend-preview-v1.1.0`** (rama `frontend-preview`), con el HTML adjunto como artefacto (tema claro/oscuro).
 
 ## 5. Repositorio
 
