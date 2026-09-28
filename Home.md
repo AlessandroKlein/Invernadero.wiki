@@ -18,6 +18,7 @@ sin necesidad de recompilar el firmware.
 ## Índice
 
 - [Arquitectura](Arquitectura)
+- [Decisiones de arquitectura](Decisiones-de-arquitectura)
 - [Hardware y pines](Hardware-y-Pines)
 - [Materiales](Materiales)
 - [Sensores](Sensores)
@@ -46,6 +47,6 @@ sin necesidad de recompilar el firmware.
 
 - Código: https://github.com/AlessandroKlein/Invernadero
 - Especificación completa: `README.md` (286 secciones).
-- Servidor central: carpeta `server/` (PHP + PostgreSQL + MQTT).
-- Dudas/decisiones: `docs/DUDAS-Y-DECISIONES.md`.
+- Servidor central: rama `server` (PHP + PostgreSQL + MQTT).
+- Decisiones de arquitectura: `docs/DUDAS-Y-DECISIONES.md` (v2.0) → [wiki](Decisiones-de-arquitectura).
 - Manifest de firmware: `firmware_manifest.json`.

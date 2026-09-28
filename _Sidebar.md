@@ -2,6 +2,7 @@
 
 - [Inicio](Home)
 - [Arquitectura](Arquitectura)
+- [Decisiones de arquitectura](Decisiones-de-arquitectura)
 - [Hardware y pines](Hardware-y-Pines)
 - [Materiales](Materiales)
 - [Sensores](Sensores)
