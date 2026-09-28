@@ -4,7 +4,7 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.1.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.4.0 | **Hardware:** rev0
 
 ## Características principales
 
@@ -30,6 +30,7 @@ sin necesidad de recompilar el firmware.
 - [Identidad y estados](Identidad-y-Estados)
 - [OTA y actualización](OTA-y-Actualizacion)
 - [Servidor central](Servidor-central)
+- [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
 - [Compilación y flasheo](Compilacion)
 
@@ -48,5 +49,6 @@ sin necesidad de recompilar el firmware.
 - Código: https://github.com/AlessandroKlein/Invernadero
 - Especificación completa: `README.md` (286 secciones).
 - Servidor central: rama `server` (PHP + PostgreSQL + MQTT).
+- Frontend (style guide): rama `frontend-preview` → `docs/frontend-preview.html` → [wiki](Frontend).
 - Decisiones de arquitectura: `docs/DUDAS-Y-DECISIONES.md` (v2.0) → [wiki](Decisiones-de-arquitectura).
 - Manifest de firmware: `firmware_manifest.json`.

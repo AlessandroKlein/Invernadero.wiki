@@ -14,5 +14,6 @@
 - [Identidad y estados](Identidad-y-Estados)
 - [OTA y actualización](OTA-y-Actualizacion)
 - [Servidor central](Servidor-central)
+- [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
 - [Compilación y flasheo](Compilacion)
