@@ -13,8 +13,7 @@ entre:
 
 ## 2. Ubicación
 
-- Rama **`frontend-preview`** (dedicada) y rama `main`:
-  `docs/frontend-preview.html`.
+- Rama `main`: `docs/frontend-preview.html`.
 - No requiere build ni servidor: se abre directamente en el navegador.
 
 ```text
@@ -35,8 +34,16 @@ start docs\frontend-preview.html
 
 ## 4. Release asociado
 
-- **`frontend-preview-v1.1.0`** (rama `frontend-preview`), con el HTML adjunto como artefacto (tema claro/oscuro).
+- **`frontend-preview-v1.1.0`** con el HTML adjunto como artefacto (tema claro/oscuro).
+  La preview vive en `main`; la rama `frontend-preview` fue eliminada por ser
+  redundante con `main`.
 
-## 5. Repositorio
+## 5. Design System
 
-- https://github.com/AlessandroKlein/Invernadero (rama `frontend-preview`).
+El estándar visual y de ingeniería está documentado en `DESIGN-SYSTEM.md`
+(paleta slate + verde, tokens claro/oscuro, patrones de módulos). La preview es
+la referencia visual de ese estándar.
+
+## 6. Repositorio
+
+- https://github.com/AlessandroKlein/Invernadero (rama `main`).

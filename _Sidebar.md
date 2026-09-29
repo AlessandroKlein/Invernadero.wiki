@@ -6,6 +6,7 @@
 - [Hardware y pines](Hardware-y-Pines)
 - [Materiales](Materiales)
 - [Sensores](Sensores)
+- [Estación meteorológica](Estacion-meteorologica)
 - [Actuadores y salidas](Actuadores-y-Salidas)
 - [Configuración](Configuracion)
 - [Variables modificables](Variables-Modificables)

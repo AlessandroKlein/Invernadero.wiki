@@ -10,6 +10,7 @@ Base: `http://<IP>/api/v1/` (puerto 80).
 |--------|----------|-------------|
 | GET | `/status` | Estado general (temperatura, humedad, suelo, tanque, luz, bomba, ventilador, estado, versión) |
 | GET | `/sensors` | Lista de sensores (con `quality`) |
+| GET | `/weather` | Estación meteorológica externa (HTTP + JSON configurable) |
 | GET | `/actuators` | Lista de actuadores |
 | GET | `/zones` | Lista de zonas |
 | GET | `/events` | Últimos eventos |

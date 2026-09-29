@@ -73,6 +73,17 @@ Separación **definición** vs **telemetría**: `devices`, `sensors`, `actuators
 JWT (Bearer) · contraseñas bcrypt (`password_hash`) · MQTT anónimo solo en
 desarrollo (habilitar usuario/clave + TLS/MQTTS en producción).
 
-## 9. Dudas / decisiones
+## 9. Integración meteorológica
+
+El worker MQTT también ingesta `greenhouse/{id}/weather` (estación meteorológica
+externa consultada por el ESP32) y lo guarda en `device_shadow.reported.weather`.
+Ver [Estación meteorológica](Estacion-meteorologica).
+
+## 10. Tema claro/oscuro
+
+El dashboard incluye toggle claro/oscuro (🌙/☀️) persistido en `localStorage`
+(`gh_theme`), coherente con el design system (ver `DESIGN-SYSTEM.md` y [Frontend](Frontend)).
+
+## 11. Dudas / decisiones
 
 Ver `docs/DUDAS-Y-DECISIONES.md` y `server/docs/ARQUITECTURA.md`.

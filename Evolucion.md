@@ -37,9 +37,10 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.1.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.6.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
+| Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
 | V8 config engine (Tasmota-like) | ❌ pendiente |
-| V9 Modbus/provisioning/weather | ❌ pendiente |
+| V9 Modbus/provisioning (resto) | ❌ pendiente |
 
 Ver el detalle completo y las dudas en `docs/DUDAS-Y-DECISIONES.md`.

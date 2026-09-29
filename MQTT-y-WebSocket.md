@@ -12,6 +12,7 @@ Se activa si `mqtt_host` está configurado. Tópicos con prefijo
 | `greenhouse/GH001/state` | ESP32 → broker | Estado general |
 | `greenhouse/GH001/sensors` | ESP32 → broker | Lecturas de sensores |
 | `greenhouse/GH001/actuators` | ESP32 → broker | Estado de actuadores |
+| `greenhouse/GH001/weather` | ESP32 → broker | Estación meteorológica externa (si `weather.enabled`) |
 | `greenhouse/GH001/cmd` | broker → ESP32 | Comandos (suscripción) |
 
 Publicación cada 10 s en `loop()`. Estructura jerárquica prevista para el

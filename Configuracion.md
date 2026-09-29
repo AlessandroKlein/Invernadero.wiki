@@ -53,3 +53,27 @@ se carga configuración → hardware → sensores → automatización.
 
 `simulation = true` genera datos sintéticos (temperatura, humedad, pH, EC, CO₂,
 nivel, caudal) sin hardware, para probar la plataforma.
+
+## 8. Estación meteorológica externa
+
+El ESP32 puede consultar una estación meteorológica que publique JSON en un URL.
+Los nombres de campo son configurables:
+
+```json
+{
+  "weather": {
+    "enabled": true,
+    "url": "http://192.168.1.50/weather.json",
+    "interval_ms": 60000,
+    "root": "",
+    "key_temp": "temp",
+    "key_hum": "hum",
+    "key_wind": "ane",
+    "key_rain": "pluv",
+    "key_pressure": "pres",
+    "key_light": "lux"
+  }
+}
+```
+
+Ver [Estación meteorológica](Estacion-meteorologica).
