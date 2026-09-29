@@ -4,7 +4,21 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.6.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.7.0 | **Hardware:** rev0
+
+## ¿Qué es, en palabras simples?
+
+Es un **sistema para que un invernadero se cuide solo**. Un aparato pequeño (el
+**ESP32**) lee los **sensores** (temperatura, humedad del suelo, luz...) y enciende o
+apaga los **actuadores** (bomba, válvula, ventilador, luz) según reglas que el usuario
+configura desde una **página web**, sin programar.
+
+Puede funcionar **solo** (cada invernadero con su web local) o **conectado a un
+servidor central** que supervisa muchos invernaderos a la vez, guarda historiales y
+permite **actualizar el firmware por WiFi** (OTA). Si se corta Internet, el invernadero
+sigue funcionando igual.
+
+Para entender cualquier término técnico, ver [Glosario](Glosario).
 
 ## Características principales
 
@@ -34,6 +48,7 @@ sin necesidad de recompilar el firmware.
 - [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
 - [Compilación y flasheo](Compilacion)
+- [Glosario (lenguaje simple)](Glosario)
 
 ## Acceso rápido
 

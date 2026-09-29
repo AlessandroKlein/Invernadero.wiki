@@ -32,8 +32,8 @@ Para N8/N16 cambiar a `default_8MB.csv` / `default_16MB.csv`.
 {
   "project": "Invernadero",
   "channel": "stable",
-  "version": "3.1.0",
-  "release_date": "2026-09-28",
+  "version": "3.7.0",
+  "release_date": "2026-09-29",
   "firmware_url": "https://.../firmware.bin",
   "sha256": "...",
   "release_notes_url": "https://...",
@@ -57,3 +57,23 @@ Boot de prueba → Health Check → OK=CONFIRMAR / ERROR=ROLLBACK
 ```
 
 Nunca se considera exitosa una actualización solo por haberse descargado.
+
+## 6. OTA desde el servidor central (botón)
+
+El dashboard del servidor central tiene una vista **Firmware** que permite actualizar
+dispositivos con un clic, **sin perder configuración ni datos**:
+
+1. **Subir firmware**: `POST /api/v1/firmware/upload` (multipart: `file`, `version`,
+   `channel`, `hardware_profile`). Guarda el `.bin` en `public/firmware/`, calcula el
+   **SHA-256** y lo registra en `firmware_versions`.
+2. **Actualizar dispositivo**: `POST /api/v1/devices/{id}/ota` (`{"version":"..."}`)
+   crea un `ota_job` y publica el comando MQTT:
+   ```json
+   { "type": "ota", "version": "3.7.0", "url": "http://<host>/firmware/3.7.0.bin", "sha256": "..." }
+   ```
+3. El ESP32 recibe el comando en `greenhouse/{id}/cmd`, descarga el `.bin`
+   (`OtaManager::applyFromUrl`), **verifica el SHA-256** y lo instala en la partición
+   OTA inactiva.
+4. **Configuración (NVS)** y **datos (SPIFFS)** viven fuera de las particiones de app,
+   por lo que se preservan. Si el firmware nuevo no arranca, el bootloader **revierte**
+   automáticamente a la partición anterior.

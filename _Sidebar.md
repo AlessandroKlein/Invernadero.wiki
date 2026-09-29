@@ -18,3 +18,4 @@
 - [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
 - [Compilación y flasheo](Compilacion)
+- [Glosario (lenguaje simple)](Glosario)

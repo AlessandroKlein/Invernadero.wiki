@@ -31,16 +31,23 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 ## V10 — Servidor central
 
 - PostgreSQL + API + dashboard multinvernadero (implementado en `server/`).
-- MQTT broker + worker, Device Shadow, OTA central por grupos, usuarios/roles/auditoría.
+- MQTT broker + worker, Device Shadow, usuarios/roles/auditoría (implementado).
+- OTA central por botón: subir `.bin` + disparar por MQTT + rollback (implementado).
+- OTA por grupos/piloto (pendiente).
 
 ## Estado actual
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.6.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.7.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
 | Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
+| OTA central por botón (upload + trigger + rollback) | ✅ implementado |
 | V8 config engine (Tasmota-like) | ❌ pendiente |
 | V9 Modbus/provisioning (resto) | ❌ pendiente |
+
+> **Nota:** el roadmap V8/V9/V10 es la **visión de evolución** del proyecto
+> (secciones 201–286 del `README.md`). Lo ya implementado está marcado con ✅; lo
+> marcado con ❌ son hitos futuros, no funcionalidades rotas.
 
 Ver el detalle completo y las dudas en `docs/DUDAS-Y-DECISIONES.md`.

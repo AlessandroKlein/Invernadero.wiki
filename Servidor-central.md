@@ -59,7 +59,8 @@ Dashboard ◀──MQTT over WebSocket (9001)── Mosquitto
 `POST /api/v1/auth/login` (JWT) · `GET /api/v1/status` · `GET/POST /api/v1/greenhouses`
 · `GET /api/v1/devices` · `GET /api/v1/devices/{id}` · `.../{id}/sensors|actuators|alarms`
 · `GET/POST .../{id}/readings` · `GET/PUT .../{id}/shadow` · `GET/POST .../{id}/config`
-· `GET /api/v1/firmware` · `GET /api/v1/events`.
+· `POST .../{id}/ota` · `GET /api/v1/firmware` · `POST /api/v1/firmware/upload`
+· `GET /api/v1/events`.
 
 ## 7. Modelo de datos
 
@@ -84,6 +85,13 @@ Ver [Estación meteorológica](Estacion-meteorologica).
 El dashboard incluye toggle claro/oscuro (🌙/☀️) persistido en `localStorage`
 (`gh_theme`), coherente con el design system (ver `DESIGN-SYSTEM.md` y [Frontend](Frontend)).
 
-## 11. Dudas / decisiones
+## 11. Actualización OTA (botón)
+
+El dashboard incluye una vista **Firmware** para subir un `.bin` y actualizar
+dispositivos con un clic. Ver [OTA y actualización](OTA-y-Actualizacion). El flujo
+publica un comando MQTT `greenhouse/{id}/cmd` y el ESP32 descarga, verifica SHA-256 e
+instala sin perder configuración (NVS) ni datos (SPIFFS), con rollback automático.
+
+## 12. Dudas / decisiones
 
 Ver `docs/DUDAS-Y-DECISIONES.md` y `server/docs/ARQUITECTURA.md`.
