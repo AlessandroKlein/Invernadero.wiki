@@ -7,7 +7,7 @@
 > `docs/DUDAS-Y-DECISIONES.md`. Documento fuente completo:
 > [`docs/MEJORAS.md`](https://github.com/AlessandroKlein/Invernadero/blob/main/docs/MEJORAS.md).
 
-## 1. Entregado (v3.9.0 → v3.10.0)
+## 1. Entregado (v3.9.0 → v3.11.0)
 
 | Mejora | Estado |
 |--------|--------|
@@ -21,9 +21,12 @@
 | V8.1: `SpiManager`, `ShiftRegister165`, `Mcp23s17`, `AdcManager` | ✅ v3.10.0 |
 | V8.4: `StorageManager` (LittleFS/SPIFFS) | ✅ v3.10.0 |
 | V9: `ModbusProfileRegistry` + capa de aplicación CAN (nodos) | ✅ v3.10.0 |
+| `Logger` estructurado + `EventBus` + `Scheduler` por capacidades | ✅ v3.11.0 |
+| SD (backend de `StorageManager`) | ✅ v3.11.0 |
+| Tipos de configuración por capas (`ConfigLayer`) | ✅ v3.11.0 |
 | W5500 Ethernet (librería SPI + interfaz de red intercambiable) | ❌ pendiente |
-| SD (backend de `StorageManager`) | ❌ pendiente |
-| Configuración por capas + migraciones | ❌ pendiente |
+| Configuración por capas: merge/migraciones completos | ❌ pendiente |
+| Store & Forward + sincronización incremental (`sequence_id`) | ❌ pendiente (servidor) |
 | Event Bus + scheduler por capacidades + Store & Forward | ❌ pendiente |
 
 ## 2. División de tareas FreeRTOS

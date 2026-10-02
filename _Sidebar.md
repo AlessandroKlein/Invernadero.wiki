@@ -18,5 +18,6 @@
 - [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
 - [Mejoras y roadmap](Mejoras)
+- [Documentación y wiki (estándar)](Documentacion)
 - [Compilación y flasheo](Compilacion)
 - [Glosario (lenguaje simple)](Glosario)

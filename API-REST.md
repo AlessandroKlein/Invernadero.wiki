@@ -90,7 +90,8 @@ admin local. Se gestiona desde la página web (sección "API / Servidor central"
 |--------|----------|-------------|
 | GET | `/health` | Health monitor: heartbeat por tarea, `stack_hwm`, `free_heap`/`min_free_heap`, uptime |
 | GET | `/boot` | Contadores de reinicio (`boot_count`, `watchdog_count`, `brownout_count`, ...) |
-| GET | `/storage` | Almacenamiento (LittleFS/SPIFFS): montado, backend, bytes usados/totales |
+| GET | `/storage` | Almacenamiento (LittleFS/SPIFFS/SD): montado, backend, bytes usados/totales |
+| GET | `/logs` | Logs estructurados (nivel, módulo, mensaje) |
 
 ## 10. Ejemplo
 

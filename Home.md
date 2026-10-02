@@ -4,7 +4,7 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.10.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.11.0 | **Hardware:** rev0
 
 ## ¿Qué es, en palabras simples?
 
@@ -34,7 +34,8 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
   perfiles Modbus y capa de aplicación CAN.
 - **Tareas FreeRTOS**: adquisición (`SensorTask`) y control (`ControlTask`) separadas.
 - **Token de API** para autorizar control desde el servidor central.
-- **Salud y observabilidad**: health monitor por tareas y contadores de reinicio.
+- **Salud y observabilidad**: health monitor por tareas, contadores de reinicio,
+  logger estructurado, bus de eventos y scheduler.
 
 ## Índice
 
@@ -55,6 +56,7 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
 - [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
 - [Mejoras y roadmap](Mejoras)
+- [Documentación y wiki (estándar)](Documentacion)
 - [Compilación y flasheo](Compilacion)
 - [Glosario (lenguaje simple)](Glosario)
 
