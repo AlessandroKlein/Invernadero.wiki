@@ -1,6 +1,6 @@
 # Evolución (V8 / V9 / V10)
 
-> **Tipo:** Roadmap | **Estado:** Planificación | **Fecha:** 2026-09-28
+> **Tipo:** Roadmap | **Estado:** En desarrollo | **Fecha:** 2026-10-02
 
 Roadmap derivado de las secciones 201–286 del `README.md`. El objetivo final es que
 el firmware deje de representar **una instalación** y pase a representar
@@ -27,6 +27,7 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 - Modbus RTU general, descubrimiento RS485, provisioning/commissioning (DEVICE_UID).
 - Sensores industriales (pH/EC/ORP/DO/...), perfiles Modbus.
 - Estación meteorológica externa (REST/MQTT/Modbus), gateway RS485.
+- CAN Bus (TWAI + transceptor SN65HVD23X): abstracción `CanManager` preparada.
 
 ## V10 — Servidor central
 
@@ -39,12 +40,16 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.7.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.9.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
 | Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
 | OTA central por botón (upload + trigger + rollback) | ✅ implementado |
-| V8 config engine (Tasmota-like) | ❌ pendiente |
-| V9 Modbus/provisioning (resto) | ❌ pendiente |
+| V8 base (BusManager, HardwareManager, ModuleRegistry, CapabilityRegistry, Sensor/ActuatorRegistry) | ✅ implementado |
+| Registros V8 por REST + token de API + health monitor + contadores de reinicio | ✅ implementado |
+| Partición de 8 MB (margen para V8/V9) | ✅ implementado |
+| CAN/TWAI (`CanManager`, transceptor SN65HVD23X) | ✅ abstracción preparada |
+| V8.1+ (SPI/I²C managers, 74HC165, MCP23S17, ADC, W5500, LittleFS/SD) | ❌ pendiente |
+| V9 Modbus/provisioning (resto) + capa de aplicación CAN | ❌ pendiente |
 
 > **Nota:** el roadmap V8/V9/V10 es la **visión de evolución** del proyecto
 > (secciones 201–286 del `README.md`). Lo ya implementado está marcado con ✅; lo
