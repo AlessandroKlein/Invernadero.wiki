@@ -53,6 +53,7 @@ Roles: `pump`, `valve`, `fan`, `extractor`, `heater`, `humidifier`, `light`,
 | GET | `/rs485` | Baudrate, paridad, TX/RX, CRC errors, timeouts, dispositivos |
 | POST | `/rs485/scan` | Escaneo de bus (auto descubrimiento) |
 | GET | `/modbus?slave=1&func=3&reg=0&qty=2` | Herramienta de lectura de registros |
+| GET | `/modbus/profiles` | Perfiles e instancias Modbus (V9: slave, registro, tipo, escala, provisioning) |
 
 ## 6. Firmware y OTA
 
@@ -83,12 +84,13 @@ El token autoriza `PUT/POST/DELETE` contra el dispositivo. Se envía como
 `Authorization: Bearer <token>` o `X-Auth-Token: <token>`, igual que la sesión de
 admin local. Se gestiona desde la página web (sección "API / Servidor central").
 
-## 9. Salud y observabilidad
+## 9. Salud, almacenamiento y observabilidad
 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
 | GET | `/health` | Health monitor: heartbeat por tarea, `stack_hwm`, `free_heap`/`min_free_heap`, uptime |
 | GET | `/boot` | Contadores de reinicio (`boot_count`, `watchdog_count`, `brownout_count`, ...) |
+| GET | `/storage` | Almacenamiento (LittleFS/SPIFFS): montado, backend, bytes usados/totales |
 
 ## 10. Ejemplo
 

@@ -7,7 +7,7 @@
 > `docs/DUDAS-Y-DECISIONES.md`. Documento fuente completo:
 > [`docs/MEJORAS.md`](https://github.com/AlessandroKlein/Invernadero/blob/main/docs/MEJORAS.md).
 
-## 1. Entregado en v3.9.0
+## 1. Entregado (v3.9.0 → v3.10.0)
 
 | Mejora | Estado |
 |--------|--------|
@@ -16,9 +16,15 @@
 | Token de API generable desde la web (control desde servidor central) | ✅ |
 | Health monitor por tareas (heartbeat + stack HWM + heap) | ✅ |
 | Contadores de reinicio en NVS (boot/watchdog/brownout/panic/...) | ✅ |
-| Watchdog de tareas (suscripción de la tarea de automatización) | ✅ |
-| Abstracción CAN/TWAI (`CanManager`, transceptor SN65HVD23X) | ✅ preparado |
-| División completa SensorTask/ControlTask con colas | ❌ pendiente |
+| Watchdog de tareas (suscripción de las tareas) | ✅ |
+| División SensorTask/ControlTask con semáforo + accesores protegidos | ✅ v3.10.0 |
+| V8.1: `SpiManager`, `ShiftRegister165`, `Mcp23s17`, `AdcManager` | ✅ v3.10.0 |
+| V8.4: `StorageManager` (LittleFS/SPIFFS) | ✅ v3.10.0 |
+| V9: `ModbusProfileRegistry` + capa de aplicación CAN (nodos) | ✅ v3.10.0 |
+| W5500 Ethernet (librería SPI + interfaz de red intercambiable) | ❌ pendiente |
+| SD (backend de `StorageManager`) | ❌ pendiente |
+| Configuración por capas + migraciones | ❌ pendiente |
+| Event Bus + scheduler por capacidades + Store & Forward | ❌ pendiente |
 
 ## 2. División de tareas FreeRTOS
 

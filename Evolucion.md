@@ -40,16 +40,21 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.9.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.10.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
 | Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
 | OTA central por botón (upload + trigger + rollback) | ✅ implementado |
 | V8 base (BusManager, HardwareManager, ModuleRegistry, CapabilityRegistry, Sensor/ActuatorRegistry) | ✅ implementado |
 | Registros V8 por REST + token de API + health monitor + contadores de reinicio | ✅ implementado |
 | Partición de 8 MB (margen para V8/V9) | ✅ implementado |
-| CAN/TWAI (`CanManager`, transceptor SN65HVD23X) | ✅ abstracción preparada |
-| V8.1+ (SPI/I²C managers, 74HC165, MCP23S17, ADC, W5500, LittleFS/SD) | ❌ pendiente |
-| V9 Modbus/provisioning (resto) + capa de aplicación CAN | ❌ pendiente |
+| División de tareas FreeRTOS (SensorTask + ControlTask) | ✅ implementado |
+| V8.1: `SpiManager`, `ShiftRegister165` (74HC165), `Mcp23s17`, `AdcManager` | ✅ implementado |
+| V8.4: `StorageManager` (LittleFS/SPIFFS) | ✅ implementado |
+| V9: `ModbusProfileRegistry` (perfiles + instancias + provisioning) | ✅ implementado |
+| CAN/TWAI (`CanManager` + capa de aplicación de nodos) | ✅ implementado |
+| W5500 Ethernet (librería SPI + interfaz de red intercambiable) | ❌ pendiente |
+| SD (backend de `StorageManager`) | ❌ pendiente |
+| Configuración por capas + migraciones | ❌ pendiente |
 
 > **Nota:** el roadmap V8/V9/V10 es la **visión de evolución** del proyecto
 > (secciones 201–286 del `README.md`). Lo ya implementado está marcado con ✅; lo

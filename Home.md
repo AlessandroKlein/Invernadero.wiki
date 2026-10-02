@@ -4,7 +4,7 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.9.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.10.0 | **Hardware:** rev0
 
 ## ¿Qué es, en palabras simples?
 
@@ -27,9 +27,12 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
 - **Autonomía total**: el ESP32 controla localmente aunque no haya servidor ni Internet.
 - **API REST** (`/api/v1/...`), **WebSocket** en tiempo real y **MQTT**.
 - **OTA** con doble partición y rollback.
-- **Multiprotocolo**: I²C, SPI, 1-Wire, ADC, GPIO, RS485/Modbus RTU, CAN/TWAI (preparado).
+- **Multiprotocolo**: I²C, SPI, 1-Wire, ADC, GPIO, RS485/Modbus RTU, CAN/TWAI.
 - **Plataforma configurable (V8)**: `BusManager`, `HardwareManager`, `ModuleRegistry`,
   `CapabilityRegistry` y catálogos de sensores/actuadores, expuestos por REST.
+- **V8.1/V9**: `SpiManager`, 74HC165, MCP23S17, ADC, `StorageManager` (LittleFS/SPIFFS),
+  perfiles Modbus y capa de aplicación CAN.
+- **Tareas FreeRTOS**: adquisición (`SensorTask`) y control (`ControlTask`) separadas.
 - **Token de API** para autorizar control desde el servidor central.
 - **Salud y observabilidad**: health monitor por tareas y contadores de reinicio.
 

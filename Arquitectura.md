@@ -39,11 +39,13 @@ include/ y src/
   core/      Types, PinMap, Version, PlatformTypes (V8),
              CapabilityRegistry, ModuleRegistry
   config/    ConfigManager (NVS/JSON, versionado + rollback + token de API), Defaults
-  storage/   History (buffer circular de eventos/alarmas)
-  hardware/  BusManager, HardwareManager (V8), CanManager (CAN/TWAI),
-             ShiftRegister595 (soft-PWM), Mcp23017 (I²C), ModbusRtu (RS485)
+  storage/   History (buffer circular), StorageManager (LittleFS/SPIFFS)
+  hardware/  BusManager, HardwareManager (V8), CanManager (CAN/TWAI + nodos),
+             SpiManager, AdcManager, ShiftRegister595/165, Mcp23017/23s17,
+             ModbusRtu (RS485)
   sensors/   SHT31/AHT20, DS18B20, ADS1115, BH1750, SCD4x, caudal, tanque,
-             lluvia, viento, pH, EC + SensorManager + SensorRegistry (V8)
+             lluvia, viento, pH, EC + SensorManager + SensorRegistry (V8) +
+             ModbusProfileRegistry (V9)
   actuators/ ActuatorManager (roles + jerarquía de seguridad) + ActuatorRegistry (V8)
   control/   Climate, Irrigation, Lighting, Roof, Safety
   network/   NetworkManager (WiFi/AP/mDNS/NTP), MqttManager
@@ -55,15 +57,16 @@ include/ y src/
 ## 4. Tareas FreeRTOS
 
 ```text
-Core 0 — automationTask → sensores + control + salidas (adquisición/control)
-Core 1 — loop()         → red, MQTT, API, WebSocket, OTA (comunicación)
+Core 0 — SensorTask (prio 3) → leer sensores (escribe slots protegidos)
+         ControlTask (prio 2) → seguridad + controladores + salidas
+Core 1 — loop()               → red, MQTT, API, WebSocket, OTA (comunicación)
 ```
 
-La comunicación (que puede tardar segundos) nunca bloquea la adquisición. La
-tarea de automatización está suscrita al watchdog de tareas y reporta heartbeat al
-`HealthMonitor`; los contadores de reinicio quedan en NVS (`BootCounters`). La
-división completa SensorTask/ControlTask con colas está documentada en
-[Mejoras](Mejoras).
+La adquisición y el control corren en tareas separadas con un semáforo
+sensor→control; los accesores de `SensorManager` están protegidos (sin carrera de
+datos). La comunicación (que puede tardar segundos) nunca bloquea la adquisición.
+Ambas tareas están suscritas al watchdog y reportan heartbeat al `HealthMonitor`;
+los contadores de reinicio quedan en NVS (`BootCounters`).
 
 ## 5. Jerarquía de control
 
