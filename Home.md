@@ -4,7 +4,7 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.13.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.14.0 | **Hardware:** rev0
 
 ## ¿Qué es, en palabras simples?
 

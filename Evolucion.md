@@ -40,7 +40,7 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.13.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.14.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
 | Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
 | OTA central por botón (upload + trigger + rollback) | ✅ implementado |
@@ -57,8 +57,9 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 | Tipos de configuración por capas (`ConfigLayer`) | ✅ v3.11.0 |
 | Multi-board (ESP32/S2/S3/C3/C6) + página `/pins` | ✅ v3.12.0 |
 | Interfaz WiFi/Ethernet intercambiable (W5500): conexión + MQTT | ✅ v3.13.0 |
-| HTTP/OTA sobre Ethernet (cliente inyectado en WeatherStation/OtaManager) | ⚠️ pendiente |
-| Configuración por capas: merge/migraciones completos | ❌ pendiente |
+| Configuración por capas: `schema_version` + migraciones + merge profundo | ✅ v3.14.0 |
+| Servidor: rate limiting + CORS configurable + Store & Forward (`sequence_id`) | ✅ rama `server` |
+| HTTP/OTA sobre Ethernet (HTTPClient solo acepta WiFiClient) | ⚠️ bloqueado |
 
 > **Nota:** el roadmap V8/V9/V10 es la **visión de evolución** del proyecto
 > (secciones 201–286 del `README.md`). Lo ya implementado está marcado con ✅; lo
