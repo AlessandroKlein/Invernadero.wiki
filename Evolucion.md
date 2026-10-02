@@ -40,7 +40,7 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.15.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.17.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
 | Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
 | OTA central por botón (upload + trigger + rollback) | ✅ implementado |
