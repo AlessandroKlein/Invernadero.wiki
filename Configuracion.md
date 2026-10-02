@@ -1,6 +1,6 @@
 # Configuración
 
-> **Tipo:** Web/API | **Estado:** Estable | **Fecha:** 2026-09-28
+> **Tipo:** Web/API | **Estado:** Estable | **Fecha:** 2026-10-02
 
 ## 1. Principio
 
@@ -77,3 +77,16 @@ Los nombres de campo son configurables:
 ```
 
 Ver [Estación meteorológica](Estacion-meteorologica).
+
+## 9. Token de API (servidor central)
+
+La web local tiene una sección **API / Servidor central** para **generar/revocar** un
+token de API. Este token autoriza `PUT/POST/DELETE` desde el servidor central sin
+depender de la sesión interactiva del administrador:
+
+- Se almacena en una key NVS separada (`api_token`) y **nunca** se exporta en el JSON
+  de configuración.
+- Se genera aleatorio (128 bits) y se muestra **una sola vez** al crearlo.
+- Endpoints: `POST /api/v1/token/rotate`, `POST /api/v1/token/revoke`,
+  `GET /api/v1/token/status`. Se envía como `Authorization: Bearer <token>` o
+  `X-Auth-Token: <token>`.

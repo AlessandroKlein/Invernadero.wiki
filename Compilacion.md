@@ -1,6 +1,6 @@
 # Compilación y flasheo
 
-> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-09-28
+> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-10-02
 
 ## 1. Requisitos
 
@@ -18,12 +18,12 @@ pio device monitor   # monitor serie (115200)
 
 ## 3. Tabla de particiones
 
-`board_build.partitions = partitions/default.csv` (4 MB). Para 8/16 MB cambiar a
-`partitions/default_8MB.csv` o `partitions/default_16MB.csv`.
+`board_build.partitions = partitions/default_8MB.csv` (8 MB, por defecto). Para
+4 MB usar `default.csv`; para 16 MB usar `default_16MB.csv`.
 
-## 4. Uso de memoria (v3.1.0)
+## 4. Uso de memoria (v3.9.0)
 
-- RAM: ~18 % · Flash: ~73 % (con partición de 4 MB).
+- RAM: ~23 % · Flash: ~35 % (con partición de 8 MB).
 
 ## 5. Nota del entorno
 

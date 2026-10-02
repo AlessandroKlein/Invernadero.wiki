@@ -1,6 +1,6 @@
 # OTA y actualización
 
-> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-09-28
+> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-10-02
 
 ## 1. Actualización OTA
 
@@ -18,11 +18,11 @@ En `partitions/`:
 | `default_8MB.csv` | 8 MB | 3,19 MB c/u | 1,5 MB |
 | `default_16MB.csv` | 16 MB | 6,25 MB c/u | 3,375 MB |
 
-Referenciada en `platformio.ini` con `board_build.partitions = partitions/default.csv`.
-Para N8/N16 cambiar a `default_8MB.csv` / `default_16MB.csv`.
+Referenciada en `platformio.ini` con `board_build.partitions = partitions/default_8MB.csv`
+(8 MB, por defecto). Para 4 MB usar `default.csv`; para 16 MB usar `default_16MB.csv`.
 
-> Nota: con 4 MB el firmware actual ocupa ~73 % de la partición de app; para
-> mayor margen se recomienda módulo de 8 o 16 MB.
+> Nota: con la partición de 8 MB el firmware actual ocupa ~35 % de la app,
+> dejando margen para V8/V9.
 
 ## 3. Manifest de firmware
 
@@ -32,7 +32,7 @@ Para N8/N16 cambiar a `default_8MB.csv` / `default_16MB.csv`.
 {
   "project": "Invernadero",
   "channel": "stable",
-  "version": "3.7.0",
+  "version": "3.9.0",
   "release_date": "2026-09-29",
   "firmware_url": "https://.../firmware.bin",
   "sha256": "...",
@@ -69,7 +69,7 @@ dispositivos con un clic, **sin perder configuración ni datos**:
 2. **Actualizar dispositivo**: `POST /api/v1/devices/{id}/ota` (`{"version":"..."}`)
    crea un `ota_job` y publica el comando MQTT:
    ```json
-   { "type": "ota", "version": "3.7.0", "url": "http://<host>/firmware/3.7.0.bin", "sha256": "..." }
+   { "type": "ota", "version": "3.9.0", "url": "http://<host>/firmware/3.9.0.bin", "sha256": "..." }
    ```
 3. El ESP32 recibe el comando en `greenhouse/{id}/cmd`, descarga el `.bin`
    (`OtaManager::applyFromUrl`), **verifica el SHA-256** y lo instala en la partición

@@ -1,6 +1,6 @@
 # Glosario
 
-> **Tipo:** Referencia | **Estado:** Estable | **Fecha:** 2026-09-29
+> **Tipo:** Referencia | **Estado:** Estable | **Fecha:** 2026-10-02
 
 Explicación en lenguaje simple de los términos usados en el proyecto. No hace falta
 saber programar para entenderlos.
@@ -51,6 +51,8 @@ saber programar para entenderlos.
 - **SPI**: bus rápido para chips (pantallas, expansores).
 - **1-Wire**: bus de 1 cable (sensores DS18B20).
 - **RS485 / Modbus RTU**: bus industrial para sensores profesionales (pH, EC) a larga distancia.
+- **CAN / TWAI**: bus industrial robusto (vehículos/maquinaria); en el ESP32 usa el
+  periférico TWAI y necesita un transceptor externo (p. ej. SN65HVD230).
 
 ## Actualización
 
@@ -63,3 +65,9 @@ saber programar para entenderlos.
 - **JWT**: "pase de entrada" digital para usar la API del servidor.
 - **RBAC**: sistema de roles y permisos (cada usuario ve y hace solo lo permitido).
 - **Autenticación**: comprobar quién es el usuario antes de darle acceso.
+- **Token de API**: "contraseña de máquina" que el servidor central usa para enviar
+  órdenes al dispositivo sin iniciar sesión como administrador.
+- **Health monitor**: vigilancia que comprueba que cada tarea interna siga
+  respondiendo (heartbeat) y reporta uso de memoria.
+- **Contadores de reinicio**: registro de cuántas veces y por qué se reinició el
+  dispositivo (arranque, watchdog, brownout, pánico...).

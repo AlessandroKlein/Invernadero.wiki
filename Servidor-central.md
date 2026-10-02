@@ -1,6 +1,6 @@
 # Servidor central
 
-> **Tipo:** Backend/Web | **Estado:** En desarrollo | **Fecha:** 2026-09-28
+> **Tipo:** Backend/Web | **Estado:** En desarrollo | **Fecha:** 2026-10-02
 
 ## 1. Descripción
 
@@ -73,6 +73,12 @@ Separación **definición** vs **telemetría**: `devices`, `sensors`, `actuators
 
 JWT (Bearer) · contraseñas bcrypt (`password_hash`) · MQTT anónimo solo en
 desarrollo (habilitar usuario/clave + TLS/MQTTS en producción).
+
+El servidor central puede autenticar sus órdenes de control contra el **token de
+API** del dispositivo (`Authorization: Bearer <token>` o `X-Auth-Token`), generado
+desde la web local del ESP32 (ver [Configuración](Configuracion) §9 y
+[API REST](API-REST) §8). Guardar el token cifrado en el servidor y rotarlo
+periódicamente.
 
 ## 9. Integración meteorológica
 

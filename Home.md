@@ -4,7 +4,7 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.7.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.9.0 | **Hardware:** rev0
 
 ## ¿Qué es, en palabras simples?
 
@@ -27,7 +27,11 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
 - **Autonomía total**: el ESP32 controla localmente aunque no haya servidor ni Internet.
 - **API REST** (`/api/v1/...`), **WebSocket** en tiempo real y **MQTT**.
 - **OTA** con doble partición y rollback.
-- **Multiprotocolo**: I²C, SPI, 1-Wire, ADC, GPIO, RS485/Modbus RTU.
+- **Multiprotocolo**: I²C, SPI, 1-Wire, ADC, GPIO, RS485/Modbus RTU, CAN/TWAI (preparado).
+- **Plataforma configurable (V8)**: `BusManager`, `HardwareManager`, `ModuleRegistry`,
+  `CapabilityRegistry` y catálogos de sensores/actuadores, expuestos por REST.
+- **Token de API** para autorizar control desde el servidor central.
+- **Salud y observabilidad**: health monitor por tareas y contadores de reinicio.
 
 ## Índice
 
@@ -47,6 +51,7 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
 - [Servidor central](Servidor-central)
 - [Frontend (style guide)](Frontend)
 - [Evolución (V8/V9/V10)](Evolucion)
+- [Mejoras y roadmap](Mejoras)
 - [Compilación y flasheo](Compilacion)
 - [Glosario (lenguaje simple)](Glosario)
 
@@ -66,5 +71,6 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
 - Especificación completa: `README.md` (286 secciones).
 - Servidor central: rama `server` (PHP + PostgreSQL + MQTT).
 - Frontend (style guide): `docs/frontend-preview.html` (rama `main`) → [wiki](Frontend).
-- Decisiones de arquitectura: `docs/DUDAS-Y-DECISIONES.md` (v2.0) → [wiki](Decisiones-de-arquitectura).
+- Decisiones de arquitectura: `docs/DUDAS-Y-DECISIONES.md` → [wiki](Decisiones-de-arquitectura).
+- Mejoras y roadmap: `docs/MEJORAS.md` → [wiki](Mejoras).
 - Manifest de firmware: `firmware_manifest.json`.

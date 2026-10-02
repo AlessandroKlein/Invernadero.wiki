@@ -1,6 +1,6 @@
 # Hardware y pines
 
-> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-09-28
+> **Tipo:** Embebidos | **Estado:** Estable | **Fecha:** 2026-10-02
 
 ## 1. Mapa de pines por defecto
 
@@ -47,6 +47,8 @@ Definido en `include/core/PinMap.hpp`. Modificable sin tocar la lógica.
 - **GPIO (pulsos)**: caudal, lluvia y viento en GPIO 34/35/36 (solo entrada).
 - **GPIO (seguridad)**: flotadores y parada de emergencia con pull-up interno.
 - **RS485/Modbus RTU**: Serial1 (RX=16, TX=17) + DE/RE=14 (SP3485/MAX485/ADM2483).
+- **CAN/TWAI (V9)**: requiere transceptor externo **SN65HVD230/231/232** conectado a
+  TX/RX; los pines se asignan por instalación (driver `CanManager`).
 
 ## 4. Separación eléctrica
 

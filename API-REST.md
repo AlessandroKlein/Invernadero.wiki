@@ -1,6 +1,6 @@
 # API REST
 
-> **Tipo:** API | **Estado:** Estable | **Fecha:** 2026-09-28
+> **Tipo:** API | **Estado:** Estable | **Fecha:** 2026-10-02
 
 Base: `http://<IP>/api/v1/` (puerto 80).
 
@@ -61,11 +61,42 @@ Roles: `pump`, `valve`, `fan`, `extractor`, `heater`, `humidifier`, `light`,
 | GET | `/firmware` | Proyecto, versión, canal, perfil, esquema, protocolo |
 | GET | `/ota` | Estado OTA y canal |
 
-## 7. Ejemplo
+## 7. Plataforma configurable (V8)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/modules` | Módulos embebidos (id, versión, estado, dependencias, capacidades) |
+| GET | `/buses` | Buses registrados (I²C/SPI/UART/RS485/1-Wire/GPIO/CAN) y su estado/propietario |
+| GET | `/hardware` | Catálogo de nodos de hardware (74HC595, MCP23017, ADC, SD, W5500, ...) |
+| GET | `/sensors/catalog` | Catálogo configurable de sensores (id lógico, driver, bus, dirección, zona) |
+| GET | `/actuators/catalog` | Catálogo configurable de actuadores (rol, tipo, bus, canal) |
+
+## 8. Token de API (servidor central)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/token/rotate` | Genera un token nuevo (128 bits) y lo devuelve **una vez** (requiere auth) |
+| POST | `/token/revoke` | Revoca el token actual (requiere auth) |
+| GET | `/token/status` | `{"configured":bool,"length":n}` — nunca revela el token (requiere auth) |
+
+El token autoriza `PUT/POST/DELETE` contra el dispositivo. Se envía como
+`Authorization: Bearer <token>` o `X-Auth-Token: <token>`, igual que la sesión de
+admin local. Se gestiona desde la página web (sección "API / Servidor central").
+
+## 9. Salud y observabilidad
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/health` | Health monitor: heartbeat por tarea, `stack_hwm`, `free_heap`/`min_free_heap`, uptime |
+| GET | `/boot` | Contadores de reinicio (`boot_count`, `watchdog_count`, `brownout_count`, ...) |
+
+## 10. Ejemplo
 
 ```bash
 curl http://invernadero.local/api/v1/status
 curl -X PUT http://invernadero.local/api/v1/config \
      -H 'Content-Type: application/json' \
      -d '{"climate":{"temp_target":24}}'
+curl -X POST http://invernadero.local/api/v1/token/rotate -H 'X-Auth-Token: <session>'
+curl http://invernadero.local/api/v1/health
 ```

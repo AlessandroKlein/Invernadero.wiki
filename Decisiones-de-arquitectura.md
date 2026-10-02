@@ -1,10 +1,10 @@
-# Decisiones de arquitectura (v2.0)
+# Decisiones de arquitectura
 
 > Documento oficial de decisiones del proyecto. Las dudas abiertas quedaron
-> **cerradas** en la v2.0 de `docs/DUDAS-Y-DECISIONES.md`.
+> **cerradas** en la versión consolidada de `docs/DUDAS-Y-DECISIONES.md`.
 
 - **Documento fuente:** [`docs/DUDAS-Y-DECISIONES.md`](https://github.com/AlessandroKlein/Invernadero/blob/main/docs/DUDAS-Y-DECISIONES.md)
-- **Estado:** Cerrado · **Fecha:** 2026-09-28
+- **Estado:** Cerrado · **Fecha:** 2026-10-02
 
 ## Principio rector
 
@@ -36,6 +36,10 @@
 14. **Import/export:** separación clonable / no clonable.
 15. **Configuración versionada:** `schema_version` + migraciones.
 16. **OTA:** manifest por plataforma (targets) + validación de compatibilidad.
+17. **PCNT:** migrar contadores de pulsos a `PulseCounterManager` (caudal/lluvia/anemómetro).
+18. **CAN/TWAI:** preparar `BusManager`/`CanManager`; CAN no es requisito de V8 y requiere transceptor externo (SN65HVD23X).
+19. **Sistema de módulos:** `ModuleRegistry` en firmware/servidor/frontend (instalado/habilitado/deshabilitado/versión/dependencias/capacidades).
+20. **Token de API:** token persistente en NVS para autorizar control desde el servidor central (rotación/revocación desde la web).
 
 ## Invariantes del sistema
 
