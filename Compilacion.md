@@ -16,7 +16,19 @@ pio run -t upload    # graba por puerto serie
 pio device monitor   # monitor serie (115200)
 ```
 
-## 3. Tabla de particiones
+## 3. Multi-board
+
+`platformio.ini` define entornos para ESP32 / S2 / S3 / C3 / C6. `pio run`
+compila el entorno por defecto; para otro target:
+
+```bash
+pio run -e esp32-s3-devkitc-1
+```
+
+> El firmware completo (~1,25 MB) solo entra en particiones de 8 MB o 16 MB; los
+> boards de 4 MB (S2/C3 devkit) requieren recortar funciones o un módulo N8/N16.
+
+## 4. Tabla de particiones
 
 `board_build.partitions = partitions/default_8MB.csv` (8 MB, por defecto). Para
 4 MB usar `default.csv`; para 16 MB usar `default_16MB.csv`.

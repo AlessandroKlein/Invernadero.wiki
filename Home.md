@@ -4,7 +4,7 @@ Sistema electrónico modular para supervisión, automatización y control de
 invernaderos mediante **ESP32**, configurable íntegramente por **interfaz web**,
 sin necesidad de recompilar el firmware.
 
-> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.11.0 | **Hardware:** rev0
+> **Tipo:** Embebidos (ESP32) | **Estado:** En desarrollo | **Firmware:** v3.12.0 | **Hardware:** rev0
 
 ## ¿Qué es, en palabras simples?
 
@@ -36,6 +36,8 @@ Para entender cualquier término técnico, ver [Glosario](Glosario).
 - **Token de API** para autorizar control desde el servidor central.
 - **Salud y observabilidad**: health monitor por tareas, contadores de reinicio,
   logger estructurado, bus de eventos y scheduler.
+- **Multi-board**: un único código para ESP32 / S2 / S3 / C3 / C6 (PlatformIO).
+- **Página de pines** (`/pins`): mapa de pines accesible solo desde la IP del dispositivo.
 
 ## Índice
 

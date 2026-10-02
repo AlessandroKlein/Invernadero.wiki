@@ -40,7 +40,7 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 
 | Área | Estado |
 |------|--------|
-| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.11.0 |
+| Firmware de campo (sensores/actuadores/control/red/OTA) | ✅ v3.12.0 |
 | Servidor central (PHP+PostgreSQL+MQTT+dashboard) | ✅ entregado |
 | Estación meteorológica externa (HTTP + JSON configurable) | ✅ implementado |
 | OTA central por botón (upload + trigger + rollback) | ✅ implementado |
@@ -55,6 +55,7 @@ AUTOMATIZACIÓN  → "qué debe hacer"      (comportamiento)
 | Logger estructurado + EventBus + Scheduler por capacidades | ✅ v3.11.0 |
 | SD (backend de `StorageManager`) | ✅ v3.11.0 |
 | Tipos de configuración por capas (`ConfigLayer`) | ✅ v3.11.0 |
+| Multi-board (ESP32/S2/S3/C3/C6) + página `/pins` | ✅ v3.12.0 |
 | W5500 Ethernet (librería SPI + interfaz de red intercambiable) | ❌ pendiente |
 | Configuración por capas: merge/migraciones completos | ❌ pendiente |
 
